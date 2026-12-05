@@ -4940,6 +4940,8 @@ template { display: none; }
    ===================================================================== */
 .page-hero .aurora, .page-hero .floating-wa { z-index: 1; }
 .page-hero .aurora { opacity: .8; }
+/* Con foto de fondo, la aurora va más suave para que la foto se siga viendo. */
+.page-hero:has(.page-hero-img) .aurora { opacity: .4; }
 .page-hero .container { z-index: 2; }
 .page-hero-i3d { right: 9%; top: calc(50% - 70px); width: 140px; animation-delay: .4s, 0s; }
 @media (max-width: 760px) {
@@ -4950,5 +4952,12 @@ template { display: none; }
 .fondo-i3d { right: 8%; top: 18%; width: 120px; }
 @media (max-width: 760px) {
   .fondo-i3d { right: 6%; top: 6%; width: 72px; }
+}
+
+/* Hero A, de 921 a 1180 px: la columna del celular mide 376-495 px y los tres botones no caben en
+   una fila; la segunda quedaba debajo del aviso de arriba. Ahí dicen "Box: …" y caben en una. */
+@media (min-width: 921px) and (max-width: 1180px) {
+  .escena-tab { padding: 8px 10px; }
+  .escena-tab .tab-largo { display: none; }
 }
 

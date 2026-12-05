@@ -188,7 +188,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=20261205d" />
+  <link rel="stylesheet" href="styles.css?v=20261205f" />
 </head>
 
 <body>
@@ -281,13 +281,14 @@
 
       <!-- Ejemplos en el celular: script.js los alterna cada 12 s y los botones eligen uno (y
            detienen el cambio). Sin JS o con movimiento reducido se queda en el primero.
-           Los del Box son casos reales del agente de producción, con los nombres cambiados.
+           Los del Box son ejemplos armados con lo que hace su agente de producción (scripts
+           planes_ y cambiar_clase_box_santillana de closr-backend), sin nombres reales ni precios.
            Perrulos es una idea: sus reglas de reserva (minutas del 6-nov y 3-dic-2026). Para quitarla,
            revertir el commit "Perrulos". -->
       <div class="hero-escena" id="heroEscena" data-activa="0">
         <div class="escena-tabs" role="group" aria-label="Ejemplos de conversaciones">
-          <button type="button" class="escena-tab" data-ir="0" aria-pressed="true">Box Santillana: planes</button>
-          <button type="button" class="escena-tab" data-ir="1" aria-pressed="false">Box Santillana: cambio de clase</button>
+          <button type="button" class="escena-tab" data-ir="0" aria-pressed="true">Box<span class="tab-largo"> Santillana</span>: planes</button>
+          <button type="button" class="escena-tab" data-ir="1" aria-pressed="false">Box<span class="tab-largo"> Santillana</span>: cambio de clase</button>
           <button type="button" class="escena-tab" data-ir="2" aria-pressed="false">Perrulos: idea</button>
         </div>
         <img class="i3d i3d-1" src="images/v2/iconos-3d/chats-256.webp" alt="" width="256" height="256" decoding="async" />
@@ -344,8 +345,8 @@
         <div class="hero-aviso aviso-2" data-escena="1" aria-hidden="true"><img src="images/v2/iconos-3d/avisos-128.webp" alt="" width="40" height="40" /><span><strong>Cupo liberado</strong>Otro socio puede tomar las 18:00</span></div>
         <div class="hero-aviso aviso-1" data-escena="2" aria-hidden="true"><img src="images/v2/iconos-3d/asignar-128.webp" alt="" width="40" height="40" /><span><strong>Pasó a una persona</strong>En Perrulos, cada cambio de hora lo ve el equipo</span></div>
         <div class="hero-aviso aviso-2" data-escena="2" aria-hidden="true"><img src="images/v2/iconos-3d/nota-interna-128.webp" alt="" width="40" height="40" /><span><strong>Nota para el equipo</strong>Bruno, sábado 11:00, quiere cambiar la hora</span></div>
-        <p class="escena-nota" data-escena="0">Caso real de Box Santillana, con el nombre del socio cambiado.</p>
-        <p class="escena-nota" data-escena="1">Caso real de Box Santillana, con el nombre del socio cambiado.</p>
+        <p class="escena-nota" data-escena="0">Ejemplo basado en lo que hace el agente de Box Santillana.</p>
+        <p class="escena-nota" data-escena="1">Ejemplo basado en lo que hace el agente de Box Santillana.</p>
         <p class="escena-nota" data-escena="2">Idea para Perrulos, peluquería canina, con sus reglas de reserva. Todavía no usa closr.</p>
       </div>
     </div>
