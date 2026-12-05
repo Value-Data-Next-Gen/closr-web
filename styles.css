@@ -4933,3 +4933,22 @@ template { display: none; }
 .haz-ig { color: var(--text); }
 .haz-ig > svg { color: #E1306C; }
 
+/* =====================================================================
+   El fondo del hero en todo el sitio (5-dic-2026): las páginas internas (.page-hero), la 404 y
+   la de solicitud recibida (.fondo-aurora) llevan la misma aurora, la lluvia de íconos y un
+   ícono 3D de la app. Las legales son documentos blancos y quedan como están.
+   ===================================================================== */
+.page-hero .aurora, .page-hero .floating-wa { z-index: 1; }
+.page-hero .aurora { opacity: .8; }
+.page-hero .container { z-index: 2; }
+.page-hero-i3d { right: 9%; top: calc(50% - 70px); width: 140px; animation-delay: .4s, 0s; }
+@media (max-width: 760px) {
+  .page-hero-i3d { display: none; }
+}
+.fondo-aurora { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.fondo-aurora ~ main, .fondo-aurora ~ .success-box { position: relative; z-index: 1; }
+.fondo-i3d { right: 8%; top: 18%; width: 120px; }
+@media (max-width: 760px) {
+  .fondo-i3d { right: 6%; top: 6%; width: 72px; }
+}
+
