@@ -23,14 +23,10 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="/images/v2/closr-icono-512.png" />
 
-  <!-- Hero: se precarga para el LCP -->
-  <link rel="preload" as="image" href="images/v2/hero-noche-1600.webp"
-        imagesrcset="images/v2/hero-noche-900.webp 900w, images/v2/hero-noche-1600.webp 1600w" imagesizes="100vw" />
-
   <!-- Primary Meta Tags -->
   <title>closr | Agente de IA que vende por WhatsApp · Pymes en Chile</title>
   <meta name="title" content="closr | Agente de IA que vende por WhatsApp · Pymes en Chile" />
-  <meta name="description" content="closr atiende a tus clientes por WhatsApp con IA las 24 horas: responde con tu catálogo, hace seguimiento y ordena tu embudo. Instagram y Messenger en camino. 14 días gratis." />
+  <meta name="description" content="closr atiende a tus clientes por WhatsApp con IA las 24 horas: responde con tu catálogo, hace seguimiento y ordena tu embudo. También Instagram, y Messenger en camino. 14 días gratis." />
   <meta name="author" content="ValueData" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="theme-color" content="#0B1020" />
@@ -146,7 +142,7 @@
       {
         "@type": "Question",
         "name": "¿Funciona con Instagram y Facebook Messenger?",
-        "acceptedAnswer": { "@type": "Answer", "text": "La integración ya está construida. Instagram Direct está en revisión por Meta y Messenger viene después; los activamos en tu cuenta apenas Meta los apruebe. WhatsApp ya está disponible con la API oficial de Meta." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Con Instagram, sí: los mensajes directos llegan a la misma bandeja que WhatsApp y los responde el mismo agente. Messenger viene después; lo activamos en tu cuenta apenas Meta lo apruebe." }
       },
       {
         "@type": "Question",
@@ -192,7 +188,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=20261114a" />
+  <link rel="stylesheet" href="styles.css?v=20261205i" />
 </head>
 
 <body>
@@ -232,27 +228,17 @@
   </header>
 
   <!-- ============ HERO ============ -->
-  <section class="hero hero-cosmic" id="hero" data-phase="noche">
+  <section class="hero hero-cosmic hero-aurora" id="hero">
     <div class="cosmic-bg" aria-hidden="true">
-      <!-- Noche sin closr / día con closr: script.js alterna data-phase en la sección.
-           La foto de día (la misma calle de mañana, con los locales abiertos) va abajo y la de
-           noche encima; en el acto de día la de noche se desvanece. -->
-      <img
-        src="images/v2/hero-dia-1600.webp"
-        srcset="images/v2/hero-dia-900.webp 900w, images/v2/hero-dia-1600.webp 1600w"
-        sizes="100vw"
-        alt="" class="cosmic-img hero-photo hero-photo-day" width="1600" height="900"
-        decoding="async" fetchpriority="low" />
-      <img
-        src="images/v2/hero-noche-1600.webp"
-        srcset="images/v2/hero-noche-900.webp 900w, images/v2/hero-noche-1600.webp 1600w"
-        sizes="100vw"
-        alt="" class="cosmic-img hero-photo hero-photo-night" width="1600" height="900"
-        loading="eager" fetchpriority="high" />
-      <div class="cosmic-gradient"></div>
-      <div class="hero-day-shade"></div>
+      <!-- Aurora con los colores de closr, la lluvia de íconos de canales y, en celular, dos
+           íconos 3D de la app (los mismos de closr-frontend, public/iconos/3d) junto al título. -->
+      <div class="aurora">
+        <span class="aurora-1"></span><span class="aurora-2"></span><span class="aurora-3"></span>
+        <span class="aurora-puntos"></span>
+        <img class="i3d i3d-cel i3d-cel-1" src="images/v2/iconos-3d/chats-256.webp" alt="" width="256" height="256" decoding="async" />
+        <img class="i3d i3d-cel i3d-cel-2" src="images/v2/iconos-3d/agentes-ia-256.webp" alt="" width="256" height="256" decoding="async" />
+      </div>
 
-      <!-- Íconos de canales flotando -->
       <div class="floating-wa" aria-hidden="true">
         <span class="wa-fly wa-1"><svg><use href="images/icons-v1.svg#i-wa"/></svg></span>
         <span class="wa-fly wa-2"><svg><use href="images/icons-v1.svg#i-ig"/></svg></span>
@@ -267,16 +253,18 @@
 
     <div class="container hero-split">
       <div class="hero-copy">
-        <span class="hero-kicker-overlay">Agente de IA para vender por WhatsApp</span>
+        <span class="hero-kicker-overlay entra entra-0">Agente de IA para vender por WhatsApp</span>
 
-        <h1 class="hero-title">El caos del WhatsApp <span class="echo-accent">termina aquí.</span></h1>
+        <!-- Cada palabra entra por separado (styles.css, "Entrada del título"): los espacios entre
+             los span son parte del texto, no los quites. -->
+        <h1 class="hero-title titulo-palabras"><span class="palabra">El</span> <span class="palabra">caos</span> <span class="palabra">del</span> <span class="palabra">WhatsApp</span> <span class="echo-accent palabra">termina aquí.</span></h1>
 
-        <p class="hero-cosmic-lede">
+        <p class="hero-cosmic-lede entra entra-1">
           closr responde, califica y hace seguimiento a tus clientes por WhatsApp.
           <strong>Las 24 horas, en tu tono, y tú decides cuándo entrar.</strong>
         </p>
 
-        <div class="hero-ctas">
+        <div class="hero-ctas entra entra-2">
           <a href="#cta" class="btn btn-primary btn-lg">
             Comenzar ahora
             <svg width="16" height="16" aria-hidden="true"><use href="images/icons-v1.svg#t-arrow-right"/></svg>
@@ -284,65 +272,96 @@
           <a href="#demo" class="btn btn-cosmic-ghost btn-lg">Ver la demo</a>
         </div>
 
-        <ul class="hero-cosmic-trust">
+        <ul class="hero-cosmic-trust entra entra-3">
           <li><span class="check-cosmic">✓</span> 14 días gratis</li>
           <li><span class="check-cosmic">✓</span> Sin tarjeta de crédito</li>
           <li><span class="check-cosmic">✓</span> API oficial de WhatsApp</li>
         </ul>
       </div>
 
-      <!-- Bandeja en vivo: script.js la anima en dos actos.
-           Noche, sin closr: llegan mensajes por WhatsApp e Instagram y nadie responde.
-           Día, con closr: abres en la mañana y la IA ya respondió, creó una tarea, pasó a una persona
-           lo que no le corresponde decidir y cerró una venta.
-           Sin JS se ve el estado estático de abajo (con closr). -->
-      <div class="hero-demo">
-      <div class="phase-switch" id="phaseSwitch" role="group" aria-label="Ver el ejemplo sin closr o con closr">
-        <button type="button" class="phase-btn" data-phase="noche" aria-pressed="true">
-          <svg width="16" height="16" aria-hidden="true"><use href="images/icons-v1.svg#t-moon"/></svg>
-          De noche, sin closr
-        </button>
-        <button type="button" class="phase-btn" data-phase="dia" aria-pressed="false">
-          <svg width="16" height="16" aria-hidden="true"><use href="images/icons-v1.svg#t-sun"/></svg>
-          De día, con closr
-        </button>
-      </div>
-      <div class="live-inbox" id="liveInbox" role="img"
-           aria-label="Ejemplo. Sin closr: de noche llegan mensajes por WhatsApp e Instagram y quedan sin respuesta. Con closr: en la mañana encuentras que el agente de IA respondió preguntas difíciles, creó una tarea, pasó a una persona lo que no le corresponde decidir y cerró una venta.">
-        <div class="live-head">
-          <span class="live-pulse" aria-hidden="true"></span>
-          <span class="live-title" id="liveTitle">Bandeja de closr</span>
-          <span class="live-clock" id="liveClock">09:00</span>
+      <!-- Ejemplos en el celular: script.js los alterna cada 12 s y los botones eligen uno (y
+           detienen el cambio). Sin JS o con movimiento reducido se queda en el primero.
+           Los del Box muestran flujos que su agente atiende en producción (planes y cambio de clase),
+           con los nombres cambiados y sin precios.
+           El tercero es una idea anónima para una peluquería canina: situaciones típicas del rubro,
+           sin nombre de negocio ni sus reglas. -->
+      <div class="hero-escena" id="heroEscena" data-escenas data-activa="0">
+        <div class="escena-tabs" role="group" aria-label="Ejemplos de conversaciones">
+          <button type="button" class="escena-tab" data-ir="0" aria-pressed="true">Box<span class="tab-largo"> Santillana</span>: planes</button>
+          <button type="button" class="escena-tab" data-ir="1" aria-pressed="false">Box<span class="tab-largo"> Santillana</span>: cambio de clase</button>
+          <button type="button" class="escena-tab" data-ir="2" aria-pressed="false">Peluquería<span class="tab-largo"> canina</span></button>
         </div>
-        <div class="live-list" id="liveList">
-          <div class="live-card live-ig">
-            <div class="live-meta"><svg width="14" height="14"><use href="images/icons-v1.svg#i-ig"/></svg> @vale.mendez · Instagram</div>
-            <p class="live-in">vi las zapatillas blancas del último post, hay en 38? cuánto sale el envío a Temuco y cuándo llega?</p>
-            <p class="live-out"><span class="ai-tag">IA</span>Hola Vale, sí hay en 38 a $39.990. El envío a Temuco cuesta $4.500 y llega en 2 a 4 días hábiles. ¿Te mando el link de pago?</p>
-            <span class="live-done">Respondido por la IA</span>
-          </div>
-          <div class="live-card live-wa">
-            <div class="live-meta"><svg width="14" height="14"><use href="images/icons-v1.svg#i-wa"/></svg> Carolina · WhatsApp</div>
-            <p class="live-in">hola!! el polerón rojo en M lo tienen? es para regalo, si no le queda lo puedo cambiar?</p>
-            <p class="live-out"><span class="ai-tag">IA</span>¡Hola Carolina! Sí, queda uno en M. Tienes 30 días para cambiarlo con la boleta y te lo envolvemos para regalo sin costo. ¿Te lo aparto?</p>
-            <span class="live-done">Respondido por la IA</span>
+        <img class="i3d i3d-1" src="images/v2/iconos-3d/chats-256.webp" alt="" width="256" height="256" decoding="async" />
+        <img class="i3d i3d-2" src="images/v2/iconos-3d/agentes-ia-256.webp" alt="" width="256" height="256" decoding="async" />
+        <img class="i3d i3d-3" src="images/v2/iconos-3d/embudo-256.webp" alt="" width="256" height="256" decoding="async" />
+        <img class="i3d i3d-4" src="images/v2/iconos-3d/deals-256.webp" alt="" width="256" height="256" decoding="async" />
+        <div class="telefono">
+          <div class="tel-pantalla">
+            <span class="tel-isla" aria-hidden="true"></span>
+            <div class="tel-escena" data-escena="0">
+              <div class="tel-top">
+                <span class="tel-avatar" aria-hidden="true">C</span>
+                <span><strong>Cata</strong><small>WhatsApp de Box Santillana · responde closr</small></span>
+              </div>
+              <div class="tel-hilo">
+                <span class="tel-dia" aria-hidden="true">Hoy</span>
+                <p class="tel-msg tel-in m1">hola! quiero volver a entrenar, pero puedo ir 2 días a la semana nomás 🙈<time>21:40</time></p>
+                <p class="tel-msg tel-out m2"><b class="tel-ia">IA</b>¡Hola Cata! Qué bueno que vuelvas 😊 Eliges un plan según cuántas veces vienes a la semana y reservas tus clases en la app. Para 2 veces te queda perfecto el <strong>Flexible</strong>: 8 clases al mes.<span class="tel-link">Ver los planes</span><time>21:40</time></p>
+                <p class="tel-msg tel-in m3">buenísimo, ¿cómo me inscribo?<time>21:41</time></p>
+                <p class="tel-msg tel-out m4"><b class="tel-ia">IA</b>Paso 1: creas tu cuenta en la web.<br />Paso 2: en Planes eliges el Flexible y subes el comprobante.<br />Paso 3: reservas tus clases en Agenda 💪<time>21:41</time></p>
+              </div>
+            </div>
+            <div class="tel-escena" data-escena="1">
+              <div class="tel-top">
+                <span class="tel-avatar" aria-hidden="true">F</span>
+                <span><strong>Fran</strong><small>WhatsApp de Box Santillana · responde closr</small></span>
+              </div>
+              <div class="tel-hilo">
+                <span class="tel-dia" aria-hidden="true">Hoy</span>
+                <p class="tel-msg tel-in m1">no alcanzo a llegar a las 18:00 😩 ¿puedo ir a la de las 20:00?<time>17:32</time></p>
+                <p class="tel-msg tel-out m2"><b class="tel-ia">IA</b>¡Claro, Fran! Queda cupo a las 20:00. ¿Te cambio y libero tu cupo de las 18:00?<time>17:32</time></p>
+                <p class="tel-msg tel-in m3">sí porfa 🙏<time>17:33</time></p>
+                <p class="tel-msg tel-out m4"><b class="tel-ia">IA</b>Listo ✅ Quedaste en la clase de las 20:00. ¡Nos vemos en la noche!<time>17:33</time></p>
+              </div>
+            </div>
+            <div class="tel-escena" data-escena="2">
+              <div class="tel-top">
+                <span class="tel-avatar" aria-hidden="true">V</span>
+                <span><strong>Vale</strong><small>WhatsApp de la peluquería · responde closr</small></span>
+              </div>
+              <div class="tel-hilo">
+                <span class="tel-dia" aria-hidden="true">Hoy</span>
+                <p class="tel-msg tel-in m1">hola! tengo hora para el Toby el sábado, ¿la puedo cambiar? 🐶<time>19:05</time></p>
+                <p class="tel-msg tel-out m2"><b class="tel-ia">IA</b>¡Hola Vale! Como faltan más de 24 horas, sí: puedes cambiarla una vez, dentro de los 10 días siguientes, y tu abono se mantiene 🐾<time>19:05</time></p>
+                <p class="tel-msg tel-out m3"><b class="tel-ia">IA</b>Le paso tu mensaje al equipo para que te ofrezca otro horario para Toby.<time>19:05</time></p>
+                <p class="tel-msg tel-in m4">¡gracias! 🙌<time>19:06</time></p>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="live-foot">Conversaciones de ejemplo. Instagram se activa cuando Meta lo apruebe.</div>
-      </div>
+        <div class="hero-aviso aviso-1" data-escena="0" aria-hidden="true"><img src="images/v2/iconos-3d/ofertas-128.webp" alt="" width="40" height="40" /><span><strong>Recomendó un plan</strong>Según los días que puede venir</span></div>
+        <div class="hero-aviso aviso-2" data-escena="0" aria-hidden="true"><img src="images/v2/iconos-3d/plantillas-128.webp" alt="" width="40" height="40" /><span><strong>Pasos para inscribirse</strong>Los mismos que usa el dueño del box</span></div>
+        <div class="hero-aviso aviso-1" data-escena="1" aria-hidden="true"><img src="images/v2/iconos-3d/posponer-128.webp" alt="" width="40" height="40" /><span><strong>Clase cambiada</strong>De las 18:00 a las 20:00, en la agenda del box</span></div>
+        <div class="hero-aviso aviso-2" data-escena="1" aria-hidden="true"><img src="images/v2/iconos-3d/avisos-128.webp" alt="" width="40" height="40" /><span><strong>Cupo liberado</strong>Otro socio puede tomar las 18:00</span></div>
+        <div class="hero-aviso aviso-1" data-escena="2" aria-hidden="true"><img src="images/v2/iconos-3d/asignar-128.webp" alt="" width="40" height="40" /><span><strong>Pasó a una persona</strong>El equipo elige el nuevo horario</span></div>
+        <div class="hero-aviso aviso-2" data-escena="2" aria-hidden="true"><img src="images/v2/iconos-3d/nota-interna-128.webp" alt="" width="40" height="40" /><span><strong>Nota para el equipo</strong>Toby, sábado: quiere cambiar la hora</span></div>
+        <p class="escena-nota" data-escena="0">Así atiende Box Santillana con closr (nombres cambiados).</p>
+        <p class="escena-nota" data-escena="1">Así atiende Box Santillana con closr (nombres cambiados).</p>
+        <p class="escena-nota" data-escena="2">Idea para una peluquería canina, con situaciones reales del rubro. Todavía no usa closr.</p>
       </div>
     </div>
   </section>
 
   <!-- ============ STRIP: canales e integraciones ============ -->
-  <!-- ESTADO-CANAL: cuando Meta apruebe Instagram/Messenger, quitar el "pronto" de abajo
-       y actualizar las etiquetas de #canales, del plan Crece, del FAQ y de /instagram y /messenger. -->
+  <!-- ESTADO-CANAL: Instagram disponible desde el 5-dic-2026 (permisos aprobados por Meta, en uso
+       en Box Santillana). Cuando Meta apruebe Messenger, quitar su "pronto" y actualizar #canales,
+       la nota del plan Crece, el FAQ, /precios, /closr-vs-vambe, /messenger y llms.txt. -->
   <section class="strip" aria-label="Canales e integraciones">
     <div class="container strip-inner">
       <span class="strip-label">Se conecta con</span>
       <ul class="brand-row">
         <li><svg width="22" height="22" aria-hidden="true"><use href="images/icons-v1.svg#i-wa"/></svg><span>WhatsApp Business</span></li>
-        <li><svg width="22" height="22" aria-hidden="true"><use href="images/icons-v1.svg#i-ig"/></svg><span>Instagram <em class="soon">pronto</em></span></li>
+        <li><svg width="22" height="22" aria-hidden="true"><use href="images/icons-v1.svg#i-ig"/></svg><span>Instagram</span></li>
         <li><svg width="22" height="22" aria-hidden="true"><use href="images/icons-v1.svg#i-ms"/></svg><span>Messenger <em class="soon">pronto</em></span></li>
         <li><svg width="22" height="22" aria-hidden="true"><use href="images/icons-v1.svg#i-woo"/></svg><span>WooCommerce</span></li>
       </ul>
@@ -365,14 +384,17 @@
       -->
       <div class="pain-stats">
         <div class="pain-stat">
+          <img class="pain-i3d" src="/images/v2/iconos-3d/posponer-128.webp" alt="" width="60" height="60" loading="lazy" decoding="async" />
           <span class="pain-stat-headline">Después del cierre</span>
           <span class="pain-stat-label">Buena parte de las consultas llega cuando ya nadie está atendiendo</span>
         </div>
         <div class="pain-stat">
+          <img class="pain-i3d" src="/images/v2/iconos-3d/avisos-128.webp" alt="" width="60" height="60" loading="lazy" decoding="async" />
           <span class="pain-stat-headline">La espera enfría</span>
           <span class="pain-stat-label">Si el cliente espera horas por una respuesta, se va donde le contesten primero</span>
         </div>
         <div class="pain-stat">
+          <img class="pain-i3d" src="/images/v2/iconos-3d/tareas-128.webp" alt="" width="60" height="60" loading="lazy" decoding="async" />
           <span class="pain-stat-headline">Seguimiento olvidado</span>
           <span class="pain-stat-label">La cotización que nadie recordó volver a tocar es plata que se quedó sobre la mesa</span>
         </div>
@@ -547,6 +569,8 @@
           La IA lee cada conversación y mueve al contacto a su etapa: nuevo, conversando, cotizando o cerrado.
           Ves de un vistazo quién está listo y qué falta para cerrar.
         </p>
+        <!-- Al ver la sección, una luz pasa por Nuevo y Conversando y se queda en Cotizando,
+             que es donde la nota de abajo dice que la IA dejó a Javiera (styles.css, "Embudo que avanza"). -->
         <ol class="funnel-steps" aria-label="Etapas del embudo">
           <li>Nuevo</li>
           <li>Conversando</li>
@@ -559,13 +583,67 @@
   </section>
 
   <!-- ============ CANALES ============ -->
-  <!-- ESTADO-CANAL: estado real al 13-nov-2026. App Review de Meta enviada el 30-oct,
-       "Revisión en curso" (3 permisos de Instagram + 2 de WhatsApp). Messenger no se envió. -->
+  <!-- ESTADO-CANAL: al 5-dic-2026, WhatsApp e Instagram disponibles (la revisión de Meta del 30-oct
+       aprobó los 3 permisos de Instagram). Messenger no se ha enviado a revisión. -->
   <section id="canales" class="channels reveal">
     <div class="container">
       <div class="section-head">
         <h2 class="section-title">WhatsApp, Instagram y Messenger en una sola bandeja.</h2>
         <p class="section-sub">Tus clientes escriben por donde quieren. Tú los atiendes desde un solo lugar, con el mismo agente.</p>
+      </div>
+
+      <!-- Haz de luz (idea de "Animated Beam" de 21st.dev, hecho desde cero en SVG y CSS):
+           lo que llega por WhatsApp pasa por closr y termina en una sola bandeja.
+           Messenger va punteado y sin luz porque todavía no está activo (ver ESTADO-CANAL
+           arriba): cuando Meta lo apruebe, se le quita haz-pronto y se le suman sus haz-luz.
+           Hay dos dibujos: horizontal desde 640 px y vertical en celular. -->
+      <div class="haz" role="img" aria-label="Los mensajes de WhatsApp e Instagram pasan por closr y llegan a una sola bandeja. Messenger, pronto.">
+        <svg class="haz-lineas haz-ancho" viewBox="0 0 760 240" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="haz-grad-h" gradientUnits="userSpaceOnUse" x1="85" y1="0" x2="660" y2="0">
+              <stop offset="0" stop-color="#818CF8"/><stop offset=".55" stop-color="#60A5FA"/><stop offset="1" stop-color="#34D399"/>
+            </linearGradient>
+          </defs>
+          <path class="haz-base" d="M85 40 C 250 40, 250 120, 400 120"/>
+          <path class="haz-luz haz-luz-ig haz-brillo" pathLength="100" stroke="url(#haz-grad-h)" d="M85 40 C 250 40, 250 120, 400 120"/>
+          <path class="haz-luz haz-luz-ig" pathLength="100" stroke="url(#haz-grad-h)" d="M85 40 C 250 40, 250 120, 400 120"/>
+          <path class="haz-base haz-pronto" d="M85 200 C 250 200, 250 120, 400 120"/>
+          <path class="haz-base" d="M85 120 L 400 120"/>
+          <path class="haz-base" d="M400 120 L 660 120"/>
+          <path class="haz-luz haz-brillo" pathLength="100" stroke="url(#haz-grad-h)" d="M85 120 L 400 120"/>
+          <path class="haz-luz" pathLength="100" stroke="url(#haz-grad-h)" d="M85 120 L 400 120"/>
+          <path class="haz-luz haz-luz-2 haz-brillo" pathLength="100" stroke="url(#haz-grad-h)" d="M400 120 L 660 120"/>
+          <path class="haz-luz haz-luz-2" pathLength="100" stroke="url(#haz-grad-h)" d="M400 120 L 660 120"/>
+        </svg>
+        <svg class="haz-lineas haz-alto" viewBox="0 0 320 380" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="haz-grad-v" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="330">
+              <stop offset="0" stop-color="#818CF8"/><stop offset=".55" stop-color="#60A5FA"/><stop offset="1" stop-color="#34D399"/>
+            </linearGradient>
+          </defs>
+          <path class="haz-base" d="M60 40 C 60 130, 160 110, 160 190"/>
+          <path class="haz-luz haz-luz-ig haz-brillo" pathLength="100" stroke="url(#haz-grad-v)" d="M60 40 C 60 130, 160 110, 160 190"/>
+          <path class="haz-luz haz-luz-ig" pathLength="100" stroke="url(#haz-grad-v)" d="M60 40 C 60 130, 160 110, 160 190"/>
+          <path class="haz-base haz-pronto" d="M260 40 C 260 130, 160 110, 160 190"/>
+          <path class="haz-base" d="M160 40 L 160 190"/>
+          <path class="haz-base" d="M160 190 L 160 330"/>
+          <path class="haz-luz haz-brillo" pathLength="100" stroke="url(#haz-grad-v)" d="M160 40 L 160 190"/>
+          <path class="haz-luz" pathLength="100" stroke="url(#haz-grad-v)" d="M160 40 L 160 190"/>
+          <path class="haz-luz haz-luz-2 haz-brillo" pathLength="100" stroke="url(#haz-grad-v)" d="M160 190 L 160 330"/>
+          <path class="haz-luz haz-luz-2" pathLength="100" stroke="url(#haz-grad-v)" d="M160 190 L 160 330"/>
+        </svg>
+        <span class="haz-nodo haz-ig" aria-hidden="true"><svg width="20" height="20"><use href="images/icons-v1.svg#i-ig"/></svg><span>Instagram</span></span>
+        <span class="haz-nodo haz-wa" aria-hidden="true"><svg width="20" height="20"><use href="images/icons-v1.svg#i-wa"/></svg><span>WhatsApp</span></span>
+        <span class="haz-nodo haz-ms" aria-hidden="true"><svg width="20" height="20"><use href="images/icons-v1.svg#i-ms"/></svg><span>Messenger <em>pronto</em></span></span>
+        <span class="haz-centro" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="38" height="38">
+            <defs><linearGradient id="haz-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6366F1"/><stop offset="100%" stop-color="#3B82F6"/></linearGradient></defs>
+            <rect x="3" y="3" width="34" height="30" rx="9" fill="url(#haz-lg)"/>
+            <path d="M14 33 L11 38 L18 33 Z" fill="#3B82F6"/>
+            <path d="M13 18 l5 5 l10 -10" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </span>
+        <span class="haz-nodo haz-bandeja" aria-hidden="true"><svg width="20" height="20"><use href="images/icons-v1.svg#t-inbox"/></svg><span>Una sola bandeja</span></span>
       </div>
 
       <div class="channel-bento">
@@ -580,10 +658,10 @@
         </a>
 
         <a class="channel-card channel-ig" href="/instagram">
-          <span class="status status-review">En aprobación de Meta</span>
+          <span class="status status-live">Disponible</span>
           <h3><svg width="24" height="24" aria-hidden="true"><use href="images/icons-v1.svg#i-ig"/></svg> Instagram Direct</h3>
-          <p>Mensajes directos, comentarios e historial de conversaciones en la misma bandeja. Ya está construido; se activa cuando Meta lo apruebe.</p>
-          <span class="channel-link">Únete a la lista de espera <svg width="16" height="16" aria-hidden="true"><use href="images/icons-v1.svg#t-arrow-right"/></svg></span>
+          <p>Mensajes directos, comentarios e historial de conversaciones en la misma bandeja, con el mismo agente que atiende tu WhatsApp.</p>
+          <span class="channel-link">Cómo funciona con Instagram <svg width="16" height="16" aria-hidden="true"><use href="images/icons-v1.svg#t-arrow-right"/></svg></span>
         </a>
 
         <a class="channel-card channel-ms" href="/messenger">
@@ -611,19 +689,19 @@
 
       <div class="diff-grid">
         <article class="diff-card">
-          <h3><span class="diff-icon"><svg width="26" height="26" aria-hidden="true"><use href="images/icons-v1.svg#t-target-arrow"/></svg></span>Acciones, no solo respuestas</h3>
+          <h3><span class="diff-icon"><img class="diff-i3d" src="/images/v2/iconos-3d/tareas-128.webp" alt="" width="52" height="52" loading="lazy" decoding="async" /></span>Acciones, no solo respuestas</h3>
           <p>Además de contestar, mueve contactos en el embudo, crea tareas, envía fotos y consulta el estado de pedidos en WooCommerce.</p>
         </article>
         <article class="diff-card">
-          <h3><span class="diff-icon"><svg width="26" height="26" aria-hidden="true"><use href="images/icons-v1.svg#t-plug-connected"/></svg></span>API oficial de Meta</h3>
+          <h3><span class="diff-icon"><img class="diff-i3d" src="/images/v2/iconos-3d/canales-128.webp" alt="" width="52" height="52" loading="lazy" decoding="async" /></span>API oficial de Meta</h3>
           <p>Nada de apps truchas ni números que bloquean. closr usa la plataforma oficial de WhatsApp Business.</p>
         </article>
         <article class="diff-card">
-          <h3><span class="diff-icon"><svg width="26" height="26" aria-hidden="true"><use href="images/icons-v1.svg#t-shield-check"/></svg></span>Tú mandas siempre</h3>
+          <h3><span class="diff-icon"><img class="diff-i3d" src="/images/v2/iconos-3d/asignar-128.webp" alt="" width="52" height="52" loading="lazy" decoding="async" /></span>Tú mandas siempre</h3>
           <p>Eliges en qué etapas responde la IA, tomas cualquier conversación cuando quieras y cada respuesta queda registrada.</p>
         </article>
         <article class="diff-card">
-          <h3><span class="diff-icon"><svg width="26" height="26" aria-hidden="true"><use href="images/icons-v1.svg#t-user-check"/></svg></span>Te acompañamos</h3>
+          <h3><span class="diff-icon"><img class="diff-i3d" src="/images/v2/iconos-3d/deals-128.webp" alt="" width="52" height="52" loading="lazy" decoding="async" /></span>Te acompañamos</h3>
           <p>Te ayudamos a conectar el canal y a dejar listo el agente. Sin consultoría eterna ni proyectos de meses.</p>
         </article>
       </div>
@@ -640,32 +718,32 @@
 
       <div class="features-grid">
         <article class="feat">
-          <div class="feat-icon indigo-bg"><svg width="28" height="28" aria-hidden="true"><use href="images/icons-v1.svg#t-inbox"/></svg></div>
+          <div class="feat-icon indigo-bg"><img class="feat-i3d" src="/images/v2/iconos-3d/chats-128.webp" alt="" width="56" height="56" loading="lazy" decoding="async" /></div>
           <h3>Bandeja unificada</h3>
           <p>Todas tus conversaciones en un solo lugar, con pestaña por canal y el historial de cada cliente.</p>
         </article>
         <article class="feat">
-          <div class="feat-icon blue-bg"><svg width="28" height="28" aria-hidden="true"><use href="images/icons-v1.svg#t-books"/></svg></div>
+          <div class="feat-icon blue-bg"><img class="feat-i3d" src="/images/v2/iconos-3d/agentes-ia-128.webp" alt="" width="56" height="56" loading="lazy" decoding="async" /></div>
           <h3>Agentes con tu conocimiento</h3>
           <p>Sube PDFs, textos o links de tu web. El agente responde con esa información.</p>
         </article>
         <article class="feat">
-          <div class="feat-icon indigo-bg"><svg width="28" height="28" aria-hidden="true"><use href="images/icons-v1.svg#t-layout-kanban"/></svg></div>
+          <div class="feat-icon indigo-bg"><img class="feat-i3d" src="/images/v2/iconos-3d/embudo-128.webp" alt="" width="56" height="56" loading="lazy" decoding="async" /></div>
           <h3>Embudo y tareas</h3>
           <p>Cada contacto en su etapa, con tareas de seguimiento y negocios ganados o perdidos.</p>
         </article>
         <article class="feat">
-          <div class="feat-icon blue-bg"><svg width="28" height="28" aria-hidden="true"><use href="images/icons-v1.svg#t-template"/></svg></div>
+          <div class="feat-icon blue-bg"><img class="feat-i3d" src="/images/v2/iconos-3d/plantillas-128.webp" alt="" width="56" height="56" loading="lazy" decoding="async" /></div>
           <h3>Plantillas de Meta</h3>
           <p>Retoma conversaciones fuera de la ventana de 24 horas con plantillas aprobadas.</p>
         </article>
         <article class="feat">
-          <div class="feat-icon indigo-bg"><svg width="28" height="28" aria-hidden="true"><use href="images/icons-v1.svg#t-photo"/></svg></div>
+          <div class="feat-icon indigo-bg"><img class="feat-i3d" src="/images/v2/iconos-3d/biblioteca-128.webp" alt="" width="56" height="56" loading="lazy" decoding="async" /></div>
           <h3>Biblioteca de medios</h3>
           <p>El agente envía fotos de productos, catálogos y videos cuando el cliente los pide.</p>
         </article>
         <article class="feat">
-          <div class="feat-icon blue-bg"><svg width="28" height="28" aria-hidden="true"><use href="images/icons-v1.svg#t-chart-bar"/></svg></div>
+          <div class="feat-icon blue-bg"><img class="feat-i3d" src="/images/v2/iconos-3d/inicio-128.webp" alt="" width="56" height="56" loading="lazy" decoding="async" /></div>
           <h3>Dashboard</h3>
           <p>Ves cuántas conversaciones entran, cuántas avanzan y dónde se trancan.</p>
         </article>
@@ -713,6 +791,8 @@
     Clientes nombrados con autorización de Gonzalo (13-nov-2026).
     Cifra del box: dashboard de app.closr.cl, "Nuevos leads" del 14-oct al 13-nov-2026 = 62.
     Al actualizarla, cambiar también la ventana de fechas. Kemass: sin cifras publicadas.
+    Lo que hace el agente del box (5-dic-2026): scripts *_box_santillana.py de closr-backend
+    (planes, cambiar_clase, asistencia, suelta, servicio).
   -->
   <section id="casos" class="cases reveal">
     <div class="container">
@@ -752,12 +832,32 @@
           </header>
           <div class="pilot-body">
             <p>
-              Por WhatsApp, el agente responde horarios y planes, entrega el link para tomar la clase
-              de prueba y ayuda a los alumnos a cambiarse de clase. Cuando alguien necesita a una
-              persona, la conversación pasa al equipo del box.
+              Por WhatsApp e Instagram, el agente responde horarios y planes, y recomienda uno según
+              cuántos días quiere venir cada persona. Entrega el link de la clase de prueba, ayuda a los
+              socios a cambiarse de clase, marca la asistencia con el QR de la entrada y, para una clase
+              suelta, da los datos de transferencia y el link para subir el comprobante. Cuando alguien
+              necesita a una persona, la conversación pasa al equipo del box.
             </p>
             <p class="pilot-stat"><strong>62</strong> contactos nuevos atendidos por WhatsApp en 30 días <span>(14 de octubre al 13 de noviembre de 2026)</span></p>
             <a class="case-link" href="/gimnasios">closr para gimnasios y boxes</a>
+          </div>
+        </article>
+
+        <!-- Idea anónima, no es cliente: situaciones típicas de una peluquería canina, sin nombre de negocio. -->
+        <article class="pilot-card pilot-idea">
+          <header class="pilot-head">
+            <span class="pilot-badge">Idea</span>
+            <h3>Peluquería canina</h3>
+            <p class="pilot-meta">Lo que closr podría hacer en un negocio así</p>
+          </header>
+          <div class="pilot-body">
+            <p>
+              Abonos por transferencia que hay que confirmar, pagos con tarjeta que fallan y dejan la hora
+              tomada, cambios de hora que se ven caso a caso y extras como el lavado de dientes o el retiro
+              tarde. closr podría responder con las reglas del local, mandar los datos para el abono y
+              pasarle al equipo cada caso con una nota lista.
+            </p>
+            <a class="case-link" href="#peluqueria">Ver los chats de ejemplo</a>
           </div>
         </article>
       </div>
@@ -765,6 +865,101 @@
       <div class="cases-cta">
         <p>¿Tienes un negocio parecido? Te mostramos en 15 minutos cómo funcionaría en el tuyo.</p>
         <a href="#cta" class="btn btn-primary btn-sm">Agenda una demo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Idea anónima, no es cliente: situaciones reales de una peluquería canina (reservas, abonos, pagos,
+       cambios de hora, extras). Sin nombre del negocio, de su equipo, bancos ni medios de pago.
+       Componente .banda-casos: los botones eligen el chat del celular (script.js, [data-escenas]).
+       Cambia solo cada 12 s mientras se ve; un clic lo detiene. Sin JS se queda en el primero. -->
+  <section class="banda-casos" id="peluqueria" aria-labelledby="peluqueria-titulo">
+    <div class="aurora" aria-hidden="true"><span class="aurora-1"></span><span class="aurora-2"></span><span class="aurora-3"></span><span class="aurora-puntos"></span></div>
+    <div class="container banda-casos-grid" data-escenas data-activa="0">
+      <div class="banda-casos-texto">
+        <span class="banda-kicker">Idea · Peluquería canina</span>
+        <h2 id="peluqueria-titulo">Reservas, abonos y cambios de hora, ordenados por WhatsApp</h2>
+        <p class="banda-lead">En una peluquería canina el WhatsApp se llena de abonos por confirmar, pagos que fallan y cambios de hora que hay que ver caso a caso. Así podría atenderlo closr, con las reglas del local.</p>
+        <div class="casos-lista" role="group" aria-label="Situaciones">
+        <button type="button" class="caso-btn" data-ir="0" aria-pressed="true"><img src="/images/v2/iconos-3d/tareas-128.webp" alt="" width="44" height="44" loading="lazy" decoding="async" /><span><strong>Reservar y abonar</strong><small>Datos para transferir y comprobante</small></span></button>
+        <button type="button" class="caso-btn" data-ir="1" aria-pressed="false"><img src="/images/v2/iconos-3d/avisos-128.webp" alt="" width="44" height="44" loading="lazy" decoding="async" /><span><strong>Pago con error</strong><small>La hora quedó tomada y no se pagó</small></span></button>
+        <button type="button" class="caso-btn" data-ir="2" aria-pressed="false"><img src="/images/v2/iconos-3d/posponer-128.webp" alt="" width="44" height="44" loading="lazy" decoding="async" /><span><strong>Cambiar la hora</strong><small>Con más de 24 horas de aviso</small></span></button>
+        <button type="button" class="caso-btn" data-ir="3" aria-pressed="false"><img src="/images/v2/iconos-3d/asignar-128.webp" alt="" width="44" height="44" loading="lazy" decoding="async" /><span><strong>Menos de 24 horas</strong><small>El equipo revisa cada caso</small></span></button>
+        <button type="button" class="caso-btn" data-ir="4" aria-pressed="false"><img src="/images/v2/iconos-3d/ofertas-128.webp" alt="" width="44" height="44" loading="lazy" decoding="async" /><span><strong>Extras y retiro</strong><small>Lavado de dientes, retiro tarde</small></span></button>
+        </div>
+      </div>
+      <div class="casos-tel">
+        <div class="telefono" role="img" aria-label="Celular con un chat de ejemplo">
+          <div class="tel-pantalla">
+            <span class="tel-isla" aria-hidden="true"></span>
+          <div class="tel-escena" data-escena="0">
+            <div class="tel-top">
+              <span class="tel-avatar" aria-hidden="true">D</span>
+              <span><strong>Dani</strong><small>WhatsApp de la peluquería · responde closr</small></span>
+            </div>
+            <div class="tel-hilo">
+              <span class="tel-dia" aria-hidden="true">Hoy</span>
+              <p class="tel-msg tel-in m1">hola! reservé por la web para el sábado con la Mila, ¿cómo pago el abono? 🐶<time>21:18</time></p>
+              <p class="tel-msg tel-out m2"><b class="tel-ia">IA</b>¡Hola Dani! Te dejo los datos para transferir el abono 🐾 Cuando transfieras, mándame el comprobante y el equipo confirma tu hora.<span class="tel-link">Datos para transferir</span><time>21:18</time></p>
+              <p class="tel-msg tel-in m3">listo, ahí va el comprobante 📎<time>21:25</time></p>
+              <p class="tel-msg tel-out m4"><b class="tel-ia">IA</b>¡Gracias! Se lo paso al equipo para que valide el abono y te confirme la hora del sábado.<time>21:25</time></p>
+            </div>
+          </div>
+          <div class="tel-escena" data-escena="1">
+            <div class="tel-top">
+              <span class="tel-avatar" aria-hidden="true">P</span>
+              <span><strong>Pía</strong><small>WhatsApp de la peluquería · responde closr</small></span>
+            </div>
+            <div class="tel-hilo">
+              <span class="tel-dia" aria-hidden="true">Hoy</span>
+              <p class="tel-msg tel-in m1">intenté pagar con tarjeta, me dio error y ahora la hora me aparece tomada 😩<time>10:42</time></p>
+              <p class="tel-msg tel-out m2"><b class="tel-ia">IA</b>Uf, perdón por el enredo 🙏 Le paso tu caso al equipo para que revise el pago y te confirme o libere la hora.<time>10:42</time></p>
+              <p class="tel-msg tel-out m3"><b class="tel-ia">IA</b>Si prefieres, también puedes abonar por transferencia y te confirman con el comprobante.<time>10:42</time></p>
+              <p class="tel-msg tel-in m4">ya, gracias!<time>10:44</time></p>
+            </div>
+          </div>
+          <div class="tel-escena" data-escena="2">
+            <div class="tel-top">
+              <span class="tel-avatar" aria-hidden="true">V</span>
+              <span><strong>Vale</strong><small>WhatsApp de la peluquería · responde closr</small></span>
+            </div>
+            <div class="tel-hilo">
+              <span class="tel-dia" aria-hidden="true">Hoy</span>
+              <p class="tel-msg tel-in m1">hola! tengo hora para el Toby el sábado, ¿la puedo cambiar? 🐶<time>19:05</time></p>
+              <p class="tel-msg tel-out m2"><b class="tel-ia">IA</b>¡Hola Vale! Como faltan más de 24 horas, sí: puedes cambiarla una vez, dentro de los 10 días siguientes, y tu abono se mantiene 🐾<time>19:05</time></p>
+              <p class="tel-msg tel-out m3"><b class="tel-ia">IA</b>Le paso tu mensaje al equipo para que te ofrezca otro horario para Toby.<time>19:05</time></p>
+              <p class="tel-msg tel-in m4">¡gracias! 🙌<time>19:06</time></p>
+            </div>
+          </div>
+          <div class="tel-escena" data-escena="3">
+            <div class="tel-top">
+              <span class="tel-avatar" aria-hidden="true">S</span>
+              <span><strong>Seba</strong><small>WhatsApp de la peluquería · responde closr</small></span>
+            </div>
+            <div class="tel-hilo">
+              <span class="tel-dia" aria-hidden="true">Hoy</span>
+              <p class="tel-msg tel-in m1">me salió algo y no puedo llevar a la Luna mañana 😢 ¿puedo cambiar la hora?<time>16:20</time></p>
+              <p class="tel-msg tel-out m2"><b class="tel-ia">IA</b>Lo siento 😔 Como faltan menos de 24 horas, por regla ya no se puede reagendar y el abono se pierde.<time>16:20</time></p>
+              <p class="tel-msg tel-out m3"><b class="tel-ia">IA</b>Igual le paso tu caso al equipo: ellos revisan cada situación.<time>16:20</time></p>
+              <p class="tel-msg tel-in m4">ok, gracias 🙏<time>16:21</time></p>
+            </div>
+          </div>
+          <div class="tel-escena" data-escena="4">
+            <div class="tel-top">
+              <span class="tel-avatar" aria-hidden="true">C</span>
+              <span><strong>Coni</strong><small>WhatsApp de la peluquería · responde closr</small></span>
+            </div>
+            <div class="tel-hilo">
+              <span class="tel-dia" aria-hidden="true">Hoy</span>
+              <p class="tel-msg tel-in m1">¿le pueden lavar los dientes también? ¿y a qué hora lo paso a buscar?<time>11:30</time></p>
+              <p class="tel-msg tel-out m2"><b class="tel-ia">IA</b>¡Sí! El lavado de dientes se suma a la misma atención y se paga al retirar 🐶<time>11:30</time></p>
+              <p class="tel-msg tel-out m3"><b class="tel-ia">IA</b>Te avisamos por aquí cuando esté listo. Si lo retiras más tarde de lo acordado, se suma un cargo por retiro tardío.<time>11:31</time></p>
+              <p class="tel-msg tel-in m4">perfecto, gracias!<time>11:31</time></p>
+            </div>
+          </div>
+          </div>
+        </div>
+        <p class="caso-nota">Idea con situaciones reales de una peluquería canina, que todavía no usa closr. Las reglas de reserva las pone cada negocio.</p>
       </div>
     </div>
   </section>
@@ -801,7 +996,7 @@
             <span class="ch-text">Multicanal*</span>
           </div>
           <ul>
-            <li>Conversaciones ilimitadas</li>
+            <li>Hasta 1.000 conversaciones / mes</li>
             <li>Agentes con base de conocimiento</li>
             <li>Tareas de seguimiento</li>
             <li>Plantillas aprobadas por Meta</li>
@@ -814,6 +1009,7 @@
           <div class="price"><span class="amount">6 UF</span> <span class="per">/ mes</span></div>
           <ul>
             <li>Todo lo anterior</li>
+            <li>Hasta 3.000 conversaciones / mes</li>
             <li>Multiusuario y roles</li>
             <li>Integraciones a medida</li>
             <li>Soporte prioritario</li>
@@ -825,8 +1021,12 @@
       <p class="price-note">
         Valores en UF, netos (+ IVA). Se factura en pesos al valor de la UF del día
         de emisión. Los 14 días de prueba no requieren tarjeta.
-        <a href="/precios">Qué incluye cada plan y qué cobra Meta aparte</a>.<br />
-        *Instagram y Messenger se activan cuando Meta apruebe la integración (en revisión).
+        Aparte del plan, Meta cobra por cada mensaje de WhatsApp entregado: los de marketing
+        (promociones y campañas) y los de utilidad (confirmaciones, recordatorios y seguimiento).
+        Tus respuestas a quien te escribe son gratis hasta 1.000 al mes por número; desde la 1.001,
+        Meta también las cobra. Ese tramo gratis es de Meta y no es el cupo de conversaciones de tu plan.
+        <a href="/precios">Tarifas de Meta y qué incluye cada plan</a>.<br />
+        *Messenger se activa cuando Meta apruebe la integración.
       </p>
     </div>
   </section>
@@ -845,7 +1045,7 @@
         </details>
         <details class="faq-item">
           <summary>¿Funciona con Instagram y Facebook Messenger?</summary>
-          <p>La integración ya está construida. Instagram Direct está en revisión por Meta y Messenger viene después; los activamos en tu cuenta apenas Meta los apruebe. WhatsApp ya está disponible con la API oficial de Meta.</p>
+          <p>Con Instagram, sí: los mensajes directos llegan a la misma bandeja que WhatsApp y los responde el mismo agente. Messenger viene después; lo activamos en tu cuenta apenas Meta lo apruebe.</p>
         </details>
         <details class="faq-item">
           <summary>¿Cuánto demora la implementación?</summary>
@@ -1077,6 +1277,6 @@
     <span class="wa-fab-label">¿Hablamos?</span>
   </a>
 
-  <script src="script.js?v=20261115a"></script>
+  <script src="script.js?v=20261205d"></script>
 </body>
 </html>

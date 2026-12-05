@@ -4457,3 +4457,643 @@ template { display: none; }
 .post-card h2, .post-card h3 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; margin: 6px 0 8px; color: var(--text); }
 .post-card p { color: var(--slate-600); line-height: 1.6; }
 .post-card .post-more { display: inline-block; margin-top: 10px; font-weight: 700; color: var(--indigo-dark); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Entrada del título, palabra por palabra ----------
+   Al cargar la página, cada palabra del título sube y pasa de borrosa a nítida, una tras
+   otra; después entran el párrafo, los botones y la línea de confianza. Corre una vez.
+   Es solo CSS: sin JS también corre, y lo oculto vive únicamente en los keyframes
+   (fill-mode both), así que un navegador que no anima muestra el texto tal cual.
+   Con movimiento reducido no hay animación. */
+:root { --ease-entrada: cubic-bezier(0.23, 1, 0.32, 1); }
+
+@keyframes palabra-entra {
+  from { opacity: 0; transform: translateY(0.45em); filter: blur(12px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+@keyframes bloque-entra {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.titulo-palabras .palabra {
+  display: inline-block;
+  animation: palabra-entra 1.1s var(--ease-entrada) var(--retraso, 0ms) both;
+}
+.titulo-palabras .palabra:nth-child(1) { --retraso: 120ms; }
+.titulo-palabras .palabra:nth-child(2) { --retraso: 200ms; }
+.titulo-palabras .palabra:nth-child(3) { --retraso: 280ms; }
+.titulo-palabras .palabra:nth-child(4) { --retraso: 360ms; }
+.titulo-palabras .palabra:nth-child(5) { --retraso: 440ms; }
+.titulo-palabras .palabra:nth-child(6) { --retraso: 520ms; }
+.titulo-palabras .palabra:nth-child(7) { --retraso: 600ms; }
+.titulo-palabras .palabra:nth-child(8) { --retraso: 680ms; }
+/* El acento ya trae su degradado animado: corren las dos animaciones. */
+.titulo-palabras .echo-accent.palabra {
+  animation:
+    palabra-entra 1.1s var(--ease-entrada) var(--retraso, 0ms) both,
+    gradient-shift 5s ease infinite;
+}
+
+.entra { animation: bloque-entra .9s var(--ease-entrada) var(--retraso, 0ms) both; }
+.entra-0 { --retraso: 0ms; }
+.entra-1 { --retraso: 600ms; }
+.entra-2 { --retraso: 720ms; }
+.entra-3 { --retraso: 840ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .titulo-palabras .palabra,
+  .titulo-palabras .echo-accent.palabra,
+  .entra { animation: none; }
+}
+
+/* ---------- Haz de luz en canales ----------
+   Idea de "Animated Beam" (21st.dev), hecha desde cero: una luz viaja de WhatsApp a closr y
+   de closr a la bandeja. Las posiciones de los nodos (en %) calzan con las coordenadas de cada
+   viewBox: si mueves un nodo, mueve también su línea. La luz arranca cuando la sección se ve
+   (script.js le pone is-visible) y con movimiento reducido no se muestra. */
+.haz { position: relative; max-width: 760px; aspect-ratio: 760 / 240; margin: 4px auto 52px; }
+.haz-lineas { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.haz-alto { display: none; }
+.haz-base { fill: none; stroke: var(--slate-200); stroke-width: 2; }
+.haz-pronto { stroke: var(--slate-400); stroke-dasharray: 3 7; opacity: .6; }
+.haz-luz {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 22 100;
+  stroke-dashoffset: 22;
+  animation: haz-viaja 2.6s linear infinite paused;
+}
+.haz-brillo { stroke-width: 10; opacity: .2; }
+/* La segunda luz sale de closr justo cuando llega la primera (100 de 122 del recorrido). */
+.haz-luz-2 { animation-delay: 2.13s; }
+.channels.is-visible .haz-luz { animation-play-state: running; }
+@keyframes haz-viaja { to { stroke-dashoffset: -100; } }
+
+.haz-nodo, .haz-centro { position: absolute; transform: translate(-50%, -50%); }
+.haz-nodo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px 9px 12px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: 0 8px 20px -12px rgba(15, 23, 42, .28);
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.haz-nodo > svg { flex-shrink: 0; }
+.haz-nodo em {
+  margin-left: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--slate-100);
+  color: var(--slate-600);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+}
+.haz-wa { left: 11.18%; top: 50%; border-color: rgba(37, 211, 102, .45); }
+.haz-wa > svg { color: #25D366; }
+.haz-ig { left: 11.18%; top: 16.67%; color: var(--slate-600); }
+.haz-ms { left: 11.18%; top: 83.33%; color: var(--slate-600); }
+.haz-ig > svg, .haz-ms > svg { color: var(--slate-400); }
+.haz-bandeja { left: 86.84%; top: 50%; }
+.haz-bandeja > svg { color: var(--indigo); }
+.haz-centro {
+  left: 52.63%;
+  top: 50%;
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  background: #0B1020;
+  box-shadow: 0 14px 30px -12px rgba(79, 70, 229, .55);
+}
+/* Un anillo se abre cada vez que la luz llega a closr. */
+.haz-centro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid #60A5FA;
+  opacity: 0;
+  animation: haz-late 2.6s var(--ease-entrada) 2.13s infinite paused;
+}
+.channels.is-visible .haz-centro::after { animation-play-state: running; }
+@keyframes haz-late {
+  0%   { opacity: .7; transform: scale(1); }
+  45%  { opacity: 0;  transform: scale(1.35); }
+  100% { opacity: 0;  transform: scale(1.35); }
+}
+
+@media (max-width: 639px) {
+  .haz { aspect-ratio: 320 / 380; max-width: 340px; margin-bottom: 40px; }
+  .haz-ancho { display: none; }
+  .haz-alto { display: block; }
+  .haz-nodo { flex-direction: column; gap: 4px; padding: 10px 10px 8px; border-radius: 16px; font-size: 12px; }
+  .haz-nodo > span { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .haz-nodo em { margin-left: 0; font-size: 10px; }
+  .haz-ig { left: 18.75%; top: 10.53%; }
+  .haz-wa { left: 50%; top: 10.53%; }
+  .haz-ms { left: 81.25%; top: 10.53%; }
+  .haz-centro { left: 50%; top: 50%; }
+  .haz-bandeja { left: 50%; top: 86.84%; flex-direction: row; padding: 9px 14px; border-radius: 999px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haz-luz { display: none; }
+  .haz-centro::after { animation: none; }
+}
+
+/* ---------- Borde con luz en el plan "Más elegido" ----------
+   Idea de "Border Beam" (21st.dev), hecha desde cero: una luz con el degradado de la marca
+   recorre el borde de la tarjeta destacada (Crece). Gira con un ángulo registrado con
+   @property; un navegador sin @property muestra el arco quieto. Corre cuando la sección se
+   ve y no aparece con movimiento reducido. ::after ya lo usa el brillo de shimmer-card. */
+@property --borde-giro {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+.price-card.featured::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  padding: 2px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--borde-giro),
+    transparent 0deg 220deg,
+    #818CF8 290deg,
+    #60A5FA 330deg,
+    #34D399 356deg,
+    transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: borde-gira 5s linear infinite paused;
+}
+.pricing.is-visible .price-card.featured::before,
+.page-price-grid .price-card.featured::before { animation-play-state: running; }
+@keyframes borde-gira { to { --borde-giro: 360deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .price-card.featured::before { display: none; }
+}
+
+/* ---------- Embudo que avanza ----------
+   Idea de "Sticky Scroll Reveal" (21st.dev), en chico y sin fijar la sección: al aparecer la
+   banda, la etapa activa recorre Nuevo → Conversando → Cotizando y se queda ahí, y después
+   aparece la nota que lo explica. Lo apagado vive solo en los keyframes: sin JS (sin
+   is-visible) se ve el estado final, con Cotizando encendida. */
+@keyframes etapa-pasa {
+  0%, 100% { background: rgba(255, 255, 255, .06); color: rgba(255, 255, 255, .92); border-color: rgba(255, 255, 255, .28); }
+  35%, 60% { background: rgba(255, 255, 255, .92); color: var(--indigo-dark); border-color: #FFFFFF; }
+}
+@keyframes etapa-llega {
+  from { background: rgba(255, 255, 255, .06); color: rgba(255, 255, 255, .92); border-color: rgba(255, 255, 255, .28); transform: scale(.96); }
+  to   { background: #FFFFFF; color: var(--indigo-dark); border-color: #FFFFFF; transform: none; }
+}
+.funnel-band.is-visible .funnel-steps li:nth-child(1) { animation: etapa-pasa .8s ease .5s both; }
+.funnel-band.is-visible .funnel-steps li:nth-child(2) { animation: etapa-pasa .8s ease 1s both; }
+.funnel-band.is-visible .funnel-steps li.is-active { animation: etapa-llega .5s var(--ease-entrada) 1.5s both; }
+.funnel-band.is-visible .funnel-note { animation: bloque-entra .9s var(--ease-entrada) 1.9s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .funnel-band.is-visible .funnel-steps li,
+  .funnel-band.is-visible .funnel-steps li.is-active,
+  .funnel-band.is-visible .funnel-note { animation: none; }
+}
+
+/* =====================================================================
+   Hero A (5-dic-2026): aurora, lluvia de íconos y un celular con chats reales
+   - El fondo es la aurora más la lluvia de íconos de canales (.floating-wa), sin foto.
+   - El celular muestra un ejemplo a la vez (#heroEscena[data-activa]); script.js los alterna.
+   - Íconos 3D de la app (closr-frontend, public/iconos/3d).
+   ===================================================================== */
+.aurora { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.aurora > span { position: absolute; border-radius: 50%; will-change: transform; }
+.aurora-1 {
+  width: 72vmax; height: 72vmax; left: -22vmax; top: -34vmax;
+  background: radial-gradient(closest-side, rgba(99, 102, 241, .62), rgba(99, 102, 241, 0));
+  animation: aurora-a 22s ease-in-out infinite alternate;
+}
+.aurora-2 {
+  width: 62vmax; height: 62vmax; right: -26vmax; top: -14vmax;
+  background: radial-gradient(closest-side, rgba(59, 130, 246, .5), rgba(59, 130, 246, 0));
+  animation: aurora-b 26s ease-in-out infinite alternate;
+}
+.aurora-3 {
+  width: 58vmax; height: 58vmax; left: 30%; bottom: -38vmax;
+  background: radial-gradient(closest-side, rgba(52, 211, 153, .38), rgba(52, 211, 153, 0));
+  animation: aurora-c 30s ease-in-out infinite alternate;
+}
+@keyframes aurora-a { to { transform: translate(14vmax, 9vmax) scale(1.12); } }
+@keyframes aurora-b { to { transform: translate(-12vmax, 11vmax) scale(.9); } }
+@keyframes aurora-c { to { transform: translate(-9vmax, -12vmax) scale(1.15); } }
+.aurora > .aurora-puntos {
+  inset: 0;
+  border-radius: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, .16) 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, #000 25%, transparent 75%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, #000 25%, transparent 75%);
+}
+
+/* Íconos 3D flotando */
+.i3d {
+  position: absolute;
+  z-index: 1;
+  width: 92px;
+  height: auto;
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .45));
+  animation: i3d-entra .9s var(--ease-entrada) both, i3d-flota 6s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes i3d-entra { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
+@keyframes i3d-flota {
+  from { transform: translateY(-9px) rotate(-5deg); }
+  to   { transform: translateY(9px) rotate(4deg); }
+}
+.i3d-cel { display: none; }
+
+/* Escena: botones, celular, avisos y nota */
+.hero-escena {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 0 8px;
+}
+.hero-escena .i3d-1 { top: 64px;  left: 2%;   animation-delay: .5s, 0s; }
+.hero-escena .i3d-2 { top: 44%;   right: -3%; width: 84px; animation-delay: .65s, -2s; }
+.hero-escena .i3d-3 { bottom: 22%; right: 1%; width: 76px; animation-delay: .8s, -4s; }
+.hero-escena .i3d-4 { top: 44%; left: -2%; width: 80px; animation-delay: .95s, -1s; }
+
+.escena-tabs {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 18px;
+  background: rgba(15, 23, 42, .55);
+  border: 1px solid rgba(255, 255, 255, .12);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.escena-tab {
+  appearance: none;
+  border: 0;
+  border-radius: 14px;
+  padding: 8px 10px;
+  background: transparent;
+  color: rgba(255, 255, 255, .74);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, transform .16s ease-out;
+}
+.escena-tab:hover { color: #FFFFFF; }
+.escena-tab:active { transform: scale(.97); }
+.escena-tab:focus-visible { outline: 2px solid #A5B4FC; outline-offset: 2px; }
+.escena-tab[aria-pressed="true"] { background: #FFFFFF; color: #3730A3; }
+
+.telefono {
+  position: relative;
+  z-index: 2;
+  width: 290px;
+  aspect-ratio: 300 / 610;
+  padding: 11px;
+  border-radius: 50px;
+  background: linear-gradient(160deg, #273449, #0B1020 60%);
+  border: 1px solid rgba(255, 255, 255, .18);
+  box-shadow:
+    0 0 0 6px rgba(255, 255, 255, .03),
+    0 44px 80px -30px rgba(0, 0, 0, .85),
+    0 0 110px -10px rgba(99, 102, 241, .6);
+  animation: telefono-entra 1.1s var(--ease-entrada) .25s both;
+}
+@keyframes telefono-entra {
+  from { opacity: 0; transform: translateY(48px) rotate(-3deg) scale(.95); }
+  to   { opacity: 1; transform: none; }
+}
+.tel-pantalla {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 40px;
+  background: #EFEAE2;
+}
+.tel-isla {
+  position: absolute; top: 10px; left: 50%; z-index: 2;
+  width: 92px; height: 26px; border-radius: 999px; background: #05070D;
+  transform: translateX(-50%);
+}
+.tel-escena { display: none; flex-direction: column; height: 100%; }
+.hero-escena[data-activa="0"] .tel-escena[data-escena="0"],
+.hero-escena[data-activa="1"] .tel-escena[data-escena="1"],
+.hero-escena[data-activa="2"] .tel-escena[data-escena="2"] { display: flex; }
+.tel-top {
+  display: flex; align-items: center; gap: 10px;
+  padding: 46px 14px 10px;
+  background: #F0F2F5;
+  border-bottom: 1px solid rgba(0, 0, 0, .06);
+  color: #111B21;
+}
+.tel-avatar {
+  display: grid; place-items: center; flex-shrink: 0;
+  width: 34px; height: 34px; border-radius: 50%;
+  background: linear-gradient(135deg, #6366F1, #3B82F6);
+  color: #FFFFFF; font-size: 14px; font-weight: 800;
+}
+.tel-top strong { display: block; font-size: 14px; line-height: 1.2; }
+.tel-top small { display: block; font-size: 10.5px; font-weight: 600; color: #00A884; }
+/* Como en WhatsApp: si no cabe todo, se corta arriba y el último mensaje siempre se ve. */
+.tel-hilo {
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 7px;
+  flex: 1; min-height: 0; overflow: hidden;
+  padding: 10px 10px 14px;
+  font-size: 12.5px; line-height: 1.4;
+}
+.tel-dia { align-self: center; padding: 3px 10px; border-radius: 8px; background: #FFFFFF; color: #54656F; font-size: 10.5px; }
+.tel-msg {
+  position: relative;
+  max-width: 86%;
+  margin: 0;
+  padding: 7px 9px 17px;
+  border-radius: 10px;
+  color: #111B21;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, .08);
+  animation: msg-entra .55s var(--ease-entrada) both;
+}
+.tel-msg time { position: absolute; right: 8px; bottom: 3px; font-size: 9.5px; color: #667781; }
+.tel-in  { align-self: flex-start; background: #FFFFFF; border-top-left-radius: 3px; transform-origin: bottom left; }
+.tel-out { align-self: flex-end; background: #D9FDD3; border-top-right-radius: 3px; transform-origin: bottom right; }
+.tel-ia {
+  display: inline-block; margin-right: 5px; padding: 1px 5px; border-radius: 4px;
+  background: var(--indigo); color: #FFFFFF; font-size: 9px; font-weight: 800; letter-spacing: .04em; vertical-align: 1px;
+}
+.tel-link {
+  display: block; margin-top: 7px; padding: 7px 9px; border-radius: 8px;
+  background: rgba(0, 0, 0, .05); color: #027EB5; font-weight: 700; font-size: 12px;
+}
+.tel-msg.m1 { animation-delay: .6s; }
+.tel-msg.m2 { animation-delay: 1.6s; }
+.tel-msg.m3 { animation-delay: 3.1s; }
+.tel-msg.m4 { animation-delay: 4.1s; }
+@keyframes msg-entra {
+  from { opacity: 0; transform: translateY(10px) scale(.94); }
+  to   { opacity: 1; transform: none; }
+}
+
+.hero-aviso {
+  position: absolute;
+  z-index: 3;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  max-width: 260px;
+  padding: 10px 14px 10px 10px;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, .74);
+  border: 1px solid rgba(255, 255, 255, .14);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .75);
+  color: #CBD5E1;
+  font-size: 12px; line-height: 1.35;
+  animation: aviso-entra .7s var(--ease-entrada) both;
+}
+.hero-escena[data-activa="0"] .hero-aviso[data-escena="0"],
+.hero-escena[data-activa="1"] .hero-aviso[data-escena="1"],
+.hero-escena[data-activa="2"] .hero-aviso[data-escena="2"] { display: flex; }
+.hero-aviso img { width: 40px; height: 40px; flex-shrink: 0; }
+.hero-aviso strong { display: block; color: #FFFFFF; font-size: 13px; }
+/* Arriba, como una notificación sobre la isla del celular; abajo, a la izquierda, sobre el borde.
+   Así ninguno tapa los mensajes. Se ubican con left/right y no con transform, que lo usa la animación. */
+.aviso-1 {
+  left: calc(50% - 132px); top: 50px; width: 264px; max-width: none;
+  padding: 8px 12px 8px 8px; border-radius: 22px; background: rgba(5, 7, 13, .92);
+  animation-delay: 2.4s;
+}
+.aviso-1 img { width: 34px; height: 34px; }
+.aviso-2 { right: calc(50% + 133px); bottom: 64px; width: 236px; animation-delay: 5s; }
+@media (min-width: 921px) and (max-width: 1180px) {
+  .hero-aviso { font-size: 11px; }
+  .aviso-2 { width: 200px; }
+}
+@keyframes aviso-entra {
+  from { opacity: 0; transform: translateY(14px) scale(.95); }
+  to   { opacity: 1; transform: none; }
+}
+.escena-nota { display: none; margin: 0; text-align: center; font-size: 12px; color: rgba(255, 255, 255, .6); }
+.hero-escena[data-activa="0"] .escena-nota[data-escena="0"],
+.hero-escena[data-activa="1"] .escena-nota[data-escena="1"],
+.hero-escena[data-activa="2"] .escena-nota[data-escena="2"] { display: block; }
+
+@media (max-width: 920px) {
+  .aurora-1 { background: radial-gradient(closest-side, rgba(99, 102, 241, .85), rgba(99, 102, 241, 0)); }
+  .aurora-2 { background: radial-gradient(closest-side, rgba(59, 130, 246, .7), rgba(59, 130, 246, 0)); }
+  .i3d-cel { display: block; }
+  .aurora .i3d-cel-1 { top: 168px; right: 14px; width: 78px; animation-delay: .5s, 0s; }
+  .aurora .i3d-cel-2 { top: 452px; right: 22px; width: 70px; animation-delay: .7s, -2s; }
+  .hero-escena { gap: 10px; padding-bottom: 0; }
+  .telefono { width: 268px; }
+  .i3d { width: 64px; }
+  .hero-escena .i3d-1 { left: 0; top: 70px; }
+  .hero-escena .i3d-2 { right: 0; width: 60px; }
+  .hero-escena .i3d-3 { right: 0; width: 56px; }
+  .hero-escena .i3d-4 { left: 0; top: 46%; width: 60px; }
+  .hero-aviso { position: relative; inset: auto; max-width: 320px; width: 100%; border-radius: 16px; }
+  .hero-aviso img { width: 34px; height: 34px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .i3d, .aurora > span, .telefono, .tel-msg, .hero-aviso { animation: none; }
+}
+
+/* Casos: tarjeta de idea (un negocio que todavía no usa closr), a lo ancho y con borde punteado */
+.pilot-panel-2 .pilot-idea { grid-column: 1 / -1; border-style: dashed; background: #F8FAFF; box-shadow: none; }
+.pilot-idea .pilot-badge { background: #FEF3C7; color: #92400E; }
+
+/* Canales: Instagram disponible desde el 5-dic-2026. Su luz sale antes que la de WhatsApp. */
+.haz-luz-ig { animation-delay: -1.1s; }
+.haz-ig { color: var(--text); }
+.haz-ig > svg { color: #E1306C; }
+
+/* =====================================================================
+   El fondo del hero en todo el sitio (5-dic-2026): las páginas internas (.page-hero), la 404 y
+   la de solicitud recibida (.fondo-aurora) llevan la misma aurora, la lluvia de íconos y un
+   ícono 3D de la app. Las legales son documentos blancos y quedan como están.
+   ===================================================================== */
+.page-hero .aurora, .page-hero .floating-wa { z-index: 1; }
+.page-hero .aurora { opacity: .8; }
+/* Con foto de fondo, la aurora va más suave para que la foto se siga viendo. */
+.page-hero:has(.page-hero-img) .aurora { opacity: .4; }
+.page-hero .container { z-index: 2; }
+.page-hero-i3d { right: 9%; top: calc(50% - 70px); width: 140px; animation-delay: .4s, 0s; }
+@media (max-width: 760px) {
+  .page-hero-i3d { display: none; }
+}
+.fondo-aurora { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.fondo-aurora ~ main, .fondo-aurora ~ .success-box { position: relative; z-index: 1; }
+.fondo-i3d { right: 8%; top: 18%; width: 120px; }
+@media (max-width: 760px) {
+  .fondo-i3d { right: 6%; top: 6%; width: 72px; }
+}
+
+/* Hero A, de 921 a 1180 px: la columna del celular mide 376-495 px y los tres botones no caben en
+   una fila; la segunda quedaba debajo del aviso de arriba. Ahí dicen "Box: …" y caben en una. */
+@media (min-width: 921px) and (max-width: 1180px) {
+  .escena-tab { padding: 8px 10px; }
+  .escena-tab .tab-largo { display: none; }
+}
+
+/* =====================================================================
+   Bandas de casos (5-dic-2026): fondo oscuro con aurora, botones con íconos 3D a la izquierda y el
+   celular del hero a la derecha. Las usan /gimnasios (Box Santillana) y el landing (#peluqueria).
+   [data-escenas][data-activa] elige el chat; script.js lo cambia y los botones lo fijan.
+   ===================================================================== */
+[data-escenas][data-activa="0"] .tel-escena[data-escena="0"],
+[data-escenas][data-activa="1"] .tel-escena[data-escena="1"],
+[data-escenas][data-activa="2"] .tel-escena[data-escena="2"],
+[data-escenas][data-activa="3"] .tel-escena[data-escena="3"],
+[data-escenas][data-activa="4"] .tel-escena[data-escena="4"],
+[data-escenas][data-activa="5"] .tel-escena[data-escena="5"] { display: flex; }
+.tel-msg.m5 { animation-delay: 5.2s; }
+
+.banda-casos {
+  position: relative;
+  overflow: hidden;
+  padding: 104px 0;
+  background: #0B1020;
+  color: #FFFFFF;
+}
+.banda-casos .container { position: relative; z-index: 1; }
+.banda-casos-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: 56px;
+  align-items: center;
+}
+.banda-kicker {
+  display: inline-flex;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .14);
+  color: #C7D2FE;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.banda-casos h2 {
+  margin: 18px 0 14px;
+  color: #FFFFFF;
+  font-size: clamp(30px, 3.6vw, 46px);
+  line-height: 1.08;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+.banda-lead { max-width: 560px; color: rgba(255, 255, 255, .78); font-size: 17px; line-height: 1.6; }
+.casos-lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 30px;
+}
+.caso-btn {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .05);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .16s ease-out;
+}
+.caso-btn img { flex-shrink: 0; width: 44px; height: 44px; }
+.caso-btn strong { display: block; color: #FFFFFF; font-size: 15px; line-height: 1.25; }
+.caso-btn small { display: block; margin-top: 2px; color: rgba(255, 255, 255, .66); font-size: 13px; line-height: 1.35; }
+.caso-btn:hover { background: rgba(255, 255, 255, .09); }
+.caso-btn:active { transform: scale(.98); }
+.caso-btn:focus-visible { outline: 2px solid #A5B4FC; outline-offset: 2px; }
+.caso-btn[aria-pressed="true"] {
+  background: rgba(99, 102, 241, .22);
+  border-color: rgba(165, 180, 252, .6);
+  box-shadow: 0 12px 32px -14px rgba(99, 102, 241, .8);
+}
+.casos-tel { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.caso-nota { max-width: 320px; margin: 0; color: rgba(255, 255, 255, .6); font-size: 12.5px; line-height: 1.5; text-align: center; }
+.case-link + .case-link { margin-left: 16px; }
+@media (max-width: 920px) {
+  .banda-casos { padding: 72px 0; }
+  .banda-casos-grid { grid-template-columns: 1fr; gap: 32px; }
+}
+@media (max-width: 560px) {
+  .casos-lista { gap: 8px; }
+  .caso-btn { gap: 8px; padding: 9px 10px; border-radius: 14px; }
+  .caso-btn img { width: 32px; height: 32px; }
+  .caso-btn strong { font-size: 13.5px; }
+  .caso-btn small { display: none; }
+}
+
+/* =====================================================================
+   Íconos 3D de la app bajo el hero (5-dic-2026): reemplazan los íconos de línea en "Todo lo que
+   necesitas" y "Cuatro razones", y suman uno por dolor, por título de dos columnas y por paso.
+   Las viñetas de las listas son el check 3D de la app.
+   ===================================================================== */
+.feat { grid-template-columns: 56px 1fr; column-gap: 18px; }
+.feat-i3d { display: block; width: 56px; height: 56px; }
+.diff-card h3 { gap: 14px; }
+.diff-i3d { display: block; width: 52px; height: 52px; }
+.pain-i3d { display: block; width: 60px; height: 60px; margin: 0 auto 10px; filter: drop-shadow(0 10px 14px rgba(15, 23, 42, .14)); }
+.h3-i3d { display: flex; align-items: center; gap: 12px; }
+.h3-icono { flex-shrink: 0; width: 44px; height: 44px; }
+.steps li { position: relative; }
+.paso-i3d { position: absolute; top: 16px; right: 16px; width: 48px; height: 48px; }
+.steps li::before {
+  background: linear-gradient(145deg, #818CF8, #4F46E5 60%, #3730A3);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .35), 0 8px 16px -6px rgba(79, 70, 229, .6);
+  color: #FFFFFF;
+}
+.plain-list li { padding-left: 30px; }
+.plain-list li::before {
+  left: 0;
+  top: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 0;
+  background: url("/images/v2/iconos-3d/cerrar-128.webp") center / contain no-repeat;
+}
+.plain-list.muted li::before {
+  top: 9px;
+  left: 5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #CBD5E1;
+}
+/* El ícono del encabezado también en celular, más chico y arriba a la derecha. */
+@media (max-width: 760px) {
+  .page-hero-i3d { display: block; top: 72px; right: 14px; width: 60px; }
+}
+

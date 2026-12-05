@@ -584,3 +584,31 @@
     });
   });
 })();
+
+// ---------- Celulares con chats de ejemplo (5-dic-2026) ----------
+// Cada [data-escenas][data-activa] elige qué chat se ve; el CSS muestra solo ese. Cambia cada 12 s
+// mientras está en pantalla y la pestaña a la vista. Un botón [data-ir] elige uno y detiene el
+// cambio automático. Con movimiento reducido no cambia solo. Sin JS se queda en el primero.
+(() => {
+  const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  document.querySelectorAll('[data-escenas]').forEach((escena) => {
+    const botones = Array.from(escena.querySelectorAll('[data-ir]'));
+    if (botones.length < 2) return;
+    let actual = 0;
+    let fijo = false;
+    let visible = true;
+    const ir = (k) => {
+      actual = k;
+      escena.dataset.activa = String(k);
+      botones.forEach((b, j) => b.setAttribute('aria-pressed', j === k ? 'true' : 'false'));
+    };
+    botones.forEach((b, j) => b.addEventListener('click', () => { fijo = true; ir(j); }));
+    if (reduce) return;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((e) => { visible = e[0].isIntersecting; }, { threshold: 0.3 }).observe(escena);
+    }
+    setInterval(() => {
+      if (!fijo && visible && !document.hidden) ir((actual + 1) % botones.length);
+    }, 12000);
+  });
+})();

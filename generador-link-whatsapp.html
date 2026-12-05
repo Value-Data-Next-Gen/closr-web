@@ -141,7 +141,7 @@
 }
   </script>
 
-  <link rel="stylesheet" href="/styles.css?v=20261114a" />
+  <link rel="stylesheet" href="/styles.css?v=20261205i" />
 </head>
 
 <body>
@@ -175,6 +175,11 @@
   <main>
     <section class="page-hero">
       <img class="page-hero-img" src="/images/v2/canal-whatsapp-1200.webp" alt="" width="1200" height="675" fetchpriority="high" />
+      <!-- Mismo fondo que el hero del landing: aurora, lluvia de íconos y un ícono 3D de la app. -->
+      <div class="aurora" aria-hidden="true"><span class="aurora-1"></span><span class="aurora-2"></span><span class="aurora-3"></span><span class="aurora-puntos"></span></div>
+      <div class="floating-wa" aria-hidden="true"><span class="wa-fly wa-1"><svg><use href="/images/icons-v1.svg#i-wa"/></svg></span><span class="wa-fly wa-2"><svg><use href="/images/icons-v1.svg#i-ig"/></svg></span><span class="wa-fly wa-3"><svg><use href="/images/icons-v1.svg#i-wa"/></svg></span><span class="wa-fly wa-4"><svg><use href="/images/icons-v1.svg#i-wa"/></svg></span><span class="wa-fly wa-5"><svg><use href="/images/icons-v1.svg#i-ms"/></svg></span><span class="wa-fly wa-6"><svg><use href="/images/icons-v1.svg#i-wa"/></svg></span><span class="wa-fly wa-7"><svg><use href="/images/icons-v1.svg#i-ig"/></svg></span><span class="wa-fly wa-8"><svg><use href="/images/icons-v1.svg#i-wa"/></svg></span></div>
+      <img class="i3d page-hero-i3d" src="/images/v2/iconos-3d/canales-256.webp" alt="" width="256" height="256" decoding="async" />
+
       <div class="container">
         <div class="page-hero-copy">
           <nav class="breadcrumbs" aria-label="Ruta"><a href="/">Inicio</a> / Generador de link de WhatsApp</nav>
@@ -240,12 +245,12 @@
         <h2>Cómo funciona un link de WhatsApp</h2>
         <div class="two-col">
           <div>
-            <h3>El formato wa.me</h3>
+            <h3 class="h3-i3d"><img class="h3-icono" src="/images/v2/iconos-3d/instalar-128.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />El formato wa.me</h3>
             <p class="page-lead" style="font-size:16px">WhatsApp abre un chat con cualquier número usando la dirección <code>https://wa.me/</code> seguida del número completo, con código de país y sin el signo +, espacios ni guiones. Para un celular chileno: <code>https://wa.me/56912345678</code>.</p>
             <p class="page-lead" style="font-size:16px;margin-top:14px">Si agregas <code>?text=</code> con un mensaje, ese texto aparece escrito en el chat y la persona solo tiene que enviarlo.</p>
           </div>
           <div>
-            <h3>Dónde usarlo</h3>
+            <h3 class="h3-i3d"><img class="h3-icono" src="/images/v2/iconos-3d/chats-128.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />Dónde usarlo</h3>
             <ul class="plain-list">
               <li>En la bio de Instagram y TikTok.</li>
               <li>En el botón de contacto de tu web.</li>
@@ -448,6 +453,6 @@
     </div>
   </footer>
 
-  <script src="/script.js?v=20261115a"></script>
+  <script src="/script.js?v=20261205d"></script>
 </body>
 </html>

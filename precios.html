@@ -102,6 +102,14 @@
         },
         {
           "@type": "Question",
+          "name": "¿Qué cuenta como una conversación?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cada persona que te escribe en el mes cuenta como una conversación, sin importar cuántos mensajes se envíen ni por qué canal. Si le envías una campaña a alguien y no te responde, no cuenta. Si necesitas más, escríbenos y vemos el plan que te sirve."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "¿Los precios incluyen IVA?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -113,7 +121,7 @@
           "name": "¿Meta cobra algo aparte?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sí. Los costos de mensajería que cobra Meta por los mensajes de WhatsApp son adicionales al plan y se rigen por las tarifas vigentes de Meta en cada mercado. La tabla oficial está en la página de precios de WhatsApp Business Platform."
+            "text": "Sí. Meta cobra por cada mensaje de WhatsApp entregado, según su tipo: marketing (promociones y campañas) y utilidad (confirmaciones, recordatorios y seguimiento de una compra o reserva). Tus respuestas a quien te escribe son gratis hasta 1.000 al mes por número de WhatsApp; desde la 1.001, Meta también las cobra. Ese tramo gratis es de Meta y no tiene relación con las conversaciones de tu plan. Las tarifas las fija Meta para cada país y la tabla oficial está en la página de precios de WhatsApp Business Platform."
           }
         }
       ]
@@ -122,7 +130,7 @@
 }
   </script>
 
-  <link rel="stylesheet" href="/styles.css?v=20261114a" />
+  <link rel="stylesheet" href="/styles.css?v=20261205i" />
 </head>
 
 <body>
@@ -156,12 +164,17 @@
   <main>
     <section class="page-hero">
       <img class="page-hero-img" src="/images/v2/embudo-1254.webp" alt="" width="1254" height="1254" fetchpriority="high" />
+      <!-- Mismo fondo que el hero del landing: aurora, lluvia de íconos y un ícono 3D de la app. -->
+      <div class="aurora" aria-hidden="true"><span class="aurora-1"></span><span class="aurora-2"></span><span class="aurora-3"></span><span class="aurora-puntos"></span></div>
+      <div class="floating-wa" aria-hidden="true"><span class="wa-fly wa-1"><svg><use href="/images/icons-v1.svg#i-wa"/></svg></span><span class="wa-fly wa-2"><svg><use href="/images/icons-v1.svg#i-ig"/></svg></span><span class="wa-fly wa-3"><svg><use href="/images/icons-v1.svg#i-wa"/></svg></span><span class="wa-fly wa-4"><svg><use href="/images/icons-v1.svg#i-wa"/></svg></span><span class="wa-fly wa-5"><svg><use href="/images/icons-v1.svg#i-ms"/></svg></span><span class="wa-fly wa-6"><svg><use href="/images/icons-v1.svg#i-wa"/></svg></span><span class="wa-fly wa-7"><svg><use href="/images/icons-v1.svg#i-ig"/></svg></span><span class="wa-fly wa-8"><svg><use href="/images/icons-v1.svg#i-wa"/></svg></span></div>
+      <img class="i3d page-hero-i3d" src="/images/v2/iconos-3d/ofertas-256.webp" alt="" width="256" height="256" decoding="async" />
+
       <div class="container">
         <div class="page-hero-copy">
           <nav class="breadcrumbs" aria-label="Ruta"><a href="/">Inicio</a> / Precios</nav>
-          <h1>Precios de closr: desde 1,5 UF al mes</h1>
-          <p>Tres planes en UF, con 14 días de prueba sin tarjeta. Se factura en pesos al valor de la UF del día de emisión, más IVA.</p>
-          <div class="hero-ctas">
+          <h1 class="titulo-palabras"><span class="palabra">Precios</span> <span class="palabra">de</span> <span class="palabra">closr:</span> <span class="palabra">desde</span> <span class="palabra">1,5</span> <span class="palabra">UF</span> <span class="palabra">al</span> <span class="palabra">mes</span></h1>
+          <p class="entra entra-1">Tres planes en UF, con 14 días de prueba sin tarjeta. Se factura en pesos al valor de la UF del día de emisión, más IVA.</p>
+          <div class="hero-ctas entra entra-2">
             <a href="https://app.closr.cl/register" class="btn btn-primary btn-lg">Prueba gratis <svg width="16" height="16" aria-hidden="true"><use href="/images/icons-v1.svg#t-arrow-right"/></svg></a>
             <a href="/#cta" class="btn btn-cosmic-ghost btn-lg">Agenda una demo</a>
           </div>
@@ -173,7 +186,7 @@
       <div class="container">
         <h2>Planes</h2>
         <p class="page-lead">Todos parten con 14 días gratis. Al terminar la prueba eliges un plan o la cuenta deja de responder; no hay cobro automático.</p>
-        <!-- ESTADO-CANAL: Instagram en aprobación de Meta, Messenger próximamente. Cambiar la nota cuando Meta apruebe. -->
+        <!-- ESTADO-CANAL: WhatsApp e Instagram disponibles (5-dic-2026), Messenger próximamente. Cambiar la nota cuando Meta apruebe Messenger. -->
         <div class="price-grid page-price-grid">
           <article class="price-card">
             <h3>Parte</h3>
@@ -193,11 +206,11 @@
             <div class="price"><span class="amount">3 UF</span> <span class="per">/ mes + IVA</span></div>
             <p class="price-uf" data-uf="3"></p>
             <ul>
-              <li>Conversaciones ilimitadas</li>
+              <li>Hasta 1.000 conversaciones / mes</li>
               <li>Agentes con base de conocimiento</li>
               <li>Tareas de seguimiento</li>
               <li>Plantillas aprobadas por Meta</li>
-              <li>Multicanal: Instagram y Messenger cuando Meta los apruebe*</li>
+              <li>Multicanal: WhatsApp e Instagram, y Messenger cuando Meta lo apruebe*</li>
             </ul>
             <a href="https://app.closr.cl/register" class="btn btn-primary">Prueba gratis</a>
           </article>
@@ -207,6 +220,7 @@
             <p class="price-uf" data-uf="6"></p>
             <ul>
               <li>Todo lo del plan Crece</li>
+              <li>Hasta 3.000 conversaciones / mes</li>
               <li>Multiusuario y roles</li>
               <li>Integraciones a medida</li>
               <li>Soporte prioritario</li>
@@ -218,7 +232,7 @@
           <button type="button" class="btn btn-ghost btn-sm" id="ufCalc">Ver en pesos con la UF de hoy</button>
           <p class="uf-status" id="ufStatus" aria-live="polite">Toma el valor del día desde <a href="https://mindicador.cl" target="_blank" rel="noopener">mindicador.cl</a>. El valor oficial lo publica el <a href="https://www.sii.cl/valores_y_fechas/" target="_blank" rel="noopener">SII</a>.</p>
         </div>
-        <p class="price-note">*Instagram está en revisión de Meta y Messenger viene después. Se activan en tu cuenta cuando Meta los apruebe.</p>
+        <p class="price-note">*Messenger viene después de Instagram y se activa en tu cuenta cuando Meta lo apruebe.</p>
       </div>
     </section>
 
@@ -230,13 +244,19 @@
             <h3>Parte</h3>
             <p class="page-lead" style="font-size:16px">Un número de WhatsApp, hasta 100 conversaciones al mes, el agente de IA con tu información y un embudo simple. Para dejar de perder las consultas de la noche.</p>
             <h3 style="margin-top:28px">Crece</h3>
-            <p class="page-lead" style="font-size:16px">Conversaciones ilimitadas, agentes con base de conocimiento, tareas de seguimiento y plantillas aprobadas por Meta. Para cuando las conversaciones pasan de 100 al mes.</p>
+            <p class="page-lead" style="font-size:16px">Hasta 1.000 conversaciones al mes, agentes con base de conocimiento, tareas de seguimiento y plantillas aprobadas por Meta. Para cuando las conversaciones pasan de 100 al mes.</p>
           </div>
           <div>
             <h3>Equipo</h3>
-            <p class="page-lead" style="font-size:16px">Todo lo del plan Crece, más multiusuario y roles, integraciones a medida y soporte prioritario. Para cuando varias personas atienden el WhatsApp.</p>
+            <p class="page-lead" style="font-size:16px">Todo lo del plan Crece, hasta 3.000 conversaciones al mes, multiusuario y roles, integraciones a medida y soporte prioritario. Para cuando varias personas atienden el WhatsApp.</p>
             <h3 style="margin-top:28px">Lo que no está en el plan</h3>
-            <p class="page-lead" style="font-size:16px">Meta cobra aparte por los mensajes de WhatsApp, según su tarifa vigente para cada país. Revisa la <a href="https://developers.facebook.com/docs/whatsapp/pricing" target="_blank" rel="noopener">tabla oficial de Meta</a>.</p>
+            <p class="page-lead" style="font-size:16px">Meta cobra aparte por cada mensaje de WhatsApp entregado, según su tipo. En Chile:</p>
+            <ul class="page-lead" style="font-size:16px;margin:10px 0 0;padding-left:20px;list-style:disc;display:grid;gap:6px">
+              <li><strong>Marketing</strong> (promociones y campañas): cerca de $78 por mensaje.</li>
+              <li><strong>Utilidad</strong> (confirmaciones, recordatorios y seguimiento de una compra o reserva): cerca de $18 por mensaje.</li>
+              <li><strong>Servicio</strong> (tus respuestas a quien te escribe): las primeras 1.000 de cada mes por número de WhatsApp son gratis; desde la 1.001, cerca de $18 por mensaje.</li>
+            </ul>
+            <p class="page-lead" style="font-size:14px;margin-top:10px">Valores de la calculadora oficial de Meta para Chile, revisada en diciembre de 2026. Los fija Meta y pueden cambiar: anunció tarifas nuevas desde el 1 de enero de 2027. Revisa la <a href="https://developers.facebook.com/docs/whatsapp/pricing" target="_blank" rel="noopener">tabla oficial de Meta</a>.</p>
           </div>
         </div>
       </div>
@@ -259,12 +279,16 @@
           <p>Porque la UF se reajusta con la inflación y el precio no se desactualiza solo. Te cobramos en pesos: cada factura se emite al valor de la UF de ese día, así que sabes exactamente cuánto pagas. Los valores son netos, o sea que se les suma IVA.</p>
         </details>
         <details class="faq-item">
+          <summary>¿Qué cuenta como una conversación?</summary>
+          <p>Cada persona que te escribe en el mes cuenta como una conversación, sin importar cuántos mensajes se envíen ni por qué canal. Si le envías una campaña a alguien y no te responde, no cuenta. Si necesitas más, escríbenos y vemos el plan que te sirve.</p>
+        </details>
+        <details class="faq-item">
           <summary>¿Los precios incluyen IVA?</summary>
           <p>No. Los valores son netos y se les suma IVA en la factura.</p>
         </details>
         <details class="faq-item">
           <summary>¿Meta cobra algo aparte?</summary>
-          <p>Sí. Los costos de mensajería que cobra Meta por los mensajes de WhatsApp son adicionales al plan y se rigen por las tarifas vigentes de Meta en cada mercado. La tabla oficial está en la <a href="https://developers.facebook.com/docs/whatsapp/pricing" target="_blank" rel="noopener">página de precios de WhatsApp Business Platform</a>.</p>
+          <p>Sí. Meta cobra por cada mensaje de WhatsApp entregado, según su tipo: marketing (promociones y campañas) y utilidad (confirmaciones, recordatorios y seguimiento de una compra o reserva). Tus respuestas a quien te escribe son gratis hasta 1.000 al mes por número de WhatsApp; desde la 1.001, Meta también las cobra. Ese tramo gratis es de Meta y no tiene relación con las conversaciones de tu plan. Las tarifas las fija Meta para cada país; más arriba están las de Chile y la tabla oficial está en la <a href="https://developers.facebook.com/docs/whatsapp/pricing" target="_blank" rel="noopener">página de precios de WhatsApp Business Platform</a>.</p>
         </details>
         </div>
         <p class="related-channels">
@@ -388,6 +412,6 @@
     </div>
   </footer>
 
-  <script src="/script.js?v=20261115a"></script>
+  <script src="/script.js?v=20261205d"></script>
 </body>
 </html>

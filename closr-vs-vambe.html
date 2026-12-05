@@ -105,7 +105,7 @@
           "name": "¿closr hace llamadas de voz?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. closr atiende por mensajes de WhatsApp; Instagram y Messenger se activan cuando Meta los apruebe."
+            "text": "No. closr atiende por mensajes de WhatsApp e Instagram; Messenger se activa cuando Meta lo apruebe."
           }
         }
       ]
@@ -114,7 +114,7 @@
 }
   </script>
 
-  <link rel="stylesheet" href="/styles.css?v=20261114a" />
+  <link rel="stylesheet" href="/styles.css?v=20261205i" />
 </head>
 
 <body>
@@ -148,6 +148,11 @@
   <main>
     <section class="page-hero">
       <img class="page-hero-img" src="/images/v2/canal-whatsapp-1200.webp" alt="" width="1200" height="675" fetchpriority="high" />
+      <!-- Mismo fondo que el hero del landing: aurora, lluvia de íconos y un ícono 3D de la app. -->
+      <div class="aurora" aria-hidden="true"><span class="aurora-1"></span><span class="aurora-2"></span><span class="aurora-3"></span><span class="aurora-puntos"></span></div>
+      <div class="floating-wa" aria-hidden="true"><span class="wa-fly wa-1"><svg><use href="/images/icons-v1.svg#i-wa"/></svg></span><span class="wa-fly wa-2"><svg><use href="/images/icons-v1.svg#i-ig"/></svg></span><span class="wa-fly wa-3"><svg><use href="/images/icons-v1.svg#i-wa"/></svg></span><span class="wa-fly wa-4"><svg><use href="/images/icons-v1.svg#i-wa"/></svg></span><span class="wa-fly wa-5"><svg><use href="/images/icons-v1.svg#i-ms"/></svg></span><span class="wa-fly wa-6"><svg><use href="/images/icons-v1.svg#i-wa"/></svg></span><span class="wa-fly wa-7"><svg><use href="/images/icons-v1.svg#i-ig"/></svg></span><span class="wa-fly wa-8"><svg><use href="/images/icons-v1.svg#i-wa"/></svg></span></div>
+      <img class="i3d page-hero-i3d" src="/images/v2/iconos-3d/buscar-256.webp" alt="" width="256" height="256" decoding="async" />
+
       <div class="container">
         <div class="page-hero-copy">
           <nav class="breadcrumbs" aria-label="Ruta"><a href="/">Inicio</a> / closr vs Vambe</nav>
@@ -161,7 +166,7 @@
       <div class="container">
         <h2>La comparación, punto por punto</h2>
         <p class="page-lead">Cada dato de Vambe viene de su propio sitio, con el link a la fuente. Si algo cambió, escríbenos a <a href="mailto:hola@closr.cl">hola@closr.cl</a> y lo corregimos.</p>
-        <!-- ESTADO-CANAL: fila "Canales" y FAQ de llamadas dicen Instagram en revisión y Messenger próximamente. Cambiar cuando Meta apruebe. -->
+        <!-- ESTADO-CANAL: fila "Canales" y FAQ de llamadas: WhatsApp e Instagram disponibles (5-dic-2026), Messenger próximamente. Cambiar cuando Meta apruebe Messenger. -->
         <div class="compare-wrap">
           <table class="compare-table">
             <caption class="sr-only">Comparación entre closr y Vambe</caption>
@@ -170,7 +175,7 @@
             <tr><th scope="row">Precio publicado</th><td data-label="closr">1,5 / 3 / 6 UF al mes + IVA (<a href="/precios">precios</a>)</td><td data-label="Vambe">No publica precios: arma un plan a medida según canales y volumen (<a href="https://www.vambe.ai/pricing" target="_blank" rel="noopener nofollow">vambe.ai/pricing</a>)</td></tr>
             <tr><th scope="row">Cómo empiezas</th><td data-label="closr">14 días de prueba gratis, sin tarjeta</td><td data-label="Vambe">Agendas una asesoría gratis con su equipo (<a href="https://www.vambe.ai/pricing" target="_blank" rel="noopener nofollow">vambe.ai/pricing</a>)</td></tr>
             <tr><th scope="row">Puesta en marcha</th><td data-label="closr">Te ayudamos a conectar el número y a cargar tu información</td><td data-label="Vambe">Implementación con su equipo y ajustes en los primeros 60 días (<a href="https://www.vambe.ai/pricing" target="_blank" rel="noopener nofollow">vambe.ai/pricing</a>)</td></tr>
-            <tr><th scope="row">Canales</th><td data-label="closr">WhatsApp disponible. Instagram en revisión de Meta y Messenger próximamente</td><td data-label="Vambe">WhatsApp, chat, voz, llamados, correo y otros canales (<a href="https://www.vambe.ai/llms.txt" target="_blank" rel="noopener nofollow">vambe.ai/llms.txt</a>)</td></tr>
+            <tr><th scope="row">Canales</th><td data-label="closr">WhatsApp e Instagram disponibles. Messenger próximamente</td><td data-label="Vambe">WhatsApp, chat, voz, llamados, correo y otros canales (<a href="https://www.vambe.ai/llms.txt" target="_blank" rel="noopener nofollow">vambe.ai/llms.txt</a>)</td></tr>
             <tr><th scope="row">Además de atender</th><td data-label="closr">Embudo de ventas, tareas de seguimiento, plantillas de Meta y biblioteca de medios</td><td data-label="Vambe">Productos para campañas de anuncios (Vambe Ads) y postventa (Vambe Service) (<a href="https://www.vambe.ai/llms.txt" target="_blank" rel="noopener nofollow">vambe.ai/llms.txt</a>)</td></tr>
             <tr><th scope="row">Tamaño</th><td data-label="closr">Producto chileno de ValueData, enfocado en pymes</td><td data-label="Vambe">Fundada en 2023 en Chile; dice atender a más de 2.500 empresas, con oficinas en Chile, México y Brasil (<a href="https://www.vambe.ai/llms.txt" target="_blank" rel="noopener nofollow">vambe.ai/llms.txt</a>)</td></tr>
             </tbody>
@@ -185,7 +190,7 @@
         <h2>¿Buscas una alternativa a Vambe para una pyme?</h2>
         <div class="two-col">
           <div>
-            <h3>closr te sirve si…</h3>
+            <h3 class="h3-i3d"><img class="h3-icono" src="/images/v2/iconos-3d/cerrar-128.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />closr te sirve si…</h3>
             <ul class="plain-list">
               <li>Vendes por WhatsApp y se te pasan consultas, sobre todo de noche.</li>
               <li>Quieres saber cuánto vas a pagar antes de hablar con un vendedor.</li>
@@ -194,7 +199,7 @@
             </ul>
           </div>
           <div>
-            <h3>Vambe puede servirte más si…</h3>
+            <h3 class="h3-i3d"><img class="h3-icono" src="/images/v2/iconos-3d/buscar-128.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />Vambe puede servirte más si…</h3>
             <ul class="plain-list muted">
               <li>Necesitas llamadas con voz además de mensajes.</li>
               <li>Quieres que la misma plataforma gestione tus campañas de anuncios.</li>
@@ -223,7 +228,7 @@
         </details>
         <details class="faq-item">
           <summary>¿closr hace llamadas de voz?</summary>
-          <p>No. closr atiende por mensajes de WhatsApp; Instagram y Messenger se activan cuando Meta los apruebe.</p>
+          <p>No. closr atiende por mensajes de WhatsApp e Instagram; Messenger se activa cuando Meta lo apruebe.</p>
         </details>
         </div>
         <p class="related-channels">
@@ -319,6 +324,6 @@
     </div>
   </footer>
 
-  <script src="/script.js?v=20261115a"></script>
+  <script src="/script.js?v=20261205d"></script>
 </body>
 </html>

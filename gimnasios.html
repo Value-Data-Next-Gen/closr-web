@@ -122,7 +122,7 @@
 }
   </script>
 
-  <link rel="stylesheet" href="/styles.css?v=20261114a" />
+  <link rel="stylesheet" href="/styles.css?v=20261205i" />
 </head>
 
 <body>
@@ -156,6 +156,11 @@
   <main>
     <section class="page-hero">
       <img class="page-hero-img" src="/images/v2/rubro-servicios-900.webp" alt="" width="900" height="600" fetchpriority="high" />
+      <!-- Mismo fondo que el hero del landing: aurora, lluvia de íconos y un ícono 3D de la app. -->
+      <div class="aurora" aria-hidden="true"><span class="aurora-1"></span><span class="aurora-2"></span><span class="aurora-3"></span><span class="aurora-puntos"></span></div>
+      <div class="floating-wa" aria-hidden="true"><span class="wa-fly wa-1"><svg><use href="/images/icons-v1.svg#i-wa"/></svg></span><span class="wa-fly wa-2"><svg><use href="/images/icons-v1.svg#i-ig"/></svg></span><span class="wa-fly wa-3"><svg><use href="/images/icons-v1.svg#i-wa"/></svg></span><span class="wa-fly wa-4"><svg><use href="/images/icons-v1.svg#i-wa"/></svg></span><span class="wa-fly wa-5"><svg><use href="/images/icons-v1.svg#i-ms"/></svg></span><span class="wa-fly wa-6"><svg><use href="/images/icons-v1.svg#i-wa"/></svg></span><span class="wa-fly wa-7"><svg><use href="/images/icons-v1.svg#i-ig"/></svg></span><span class="wa-fly wa-8"><svg><use href="/images/icons-v1.svg#i-wa"/></svg></span></div>
+      <img class="i3d page-hero-i3d" src="/images/v2/iconos-3d/agentes-ia-256.webp" alt="" width="256" height="256" decoding="async" />
+
       <div class="container">
         <div class="page-hero-copy">
           <nav class="breadcrumbs" aria-label="Ruta"><a href="/">Inicio</a> / Gimnasios y boxes</nav>
@@ -169,28 +174,112 @@
       </div>
     </section>
 
-    <section class="page-section">
-      <div class="container">
-        <h2>Las mismas preguntas, todos los días</h2>
-        <p class="page-lead">A un box le escriben a cualquier hora: antes de la clase de las 7, durante la de las 19, a medianoche. Casi siempre preguntan lo mismo, y cada mensaje que queda sin respuesta es alguien que se inscribe en otro lado.</p>
-        <div class="two-col">
-          <div>
-            <h3>Lo que hace el agente</h3>
-            <ul class="plain-list">
-              <li>Responde horarios, planes y valores con la información que tú cargas.</li>
-              <li>Entrega el link para tomar la clase de prueba.</li>
-              <li>Ayuda a los alumnos a cambiarse de clase.</li>
-              <li>Deja a cada interesado en su etapa del embudo y crea la tarea de seguimiento.</li>
-              <li>Pasa la conversación a tu equipo, con el contexto, cuando hace falta una persona.</li>
-            </ul>
+    <!-- Box Santillana, cliente nombrado con autorización. Flujos en producción según la configuración del agente
+         (planes, clase de prueba, cambiar_clase, asistencia con QR, clase suelta y socios sin clases).
+         Nombres de socios cambiados; sin precios ni datos bancarios.
+         Componente .banda-casos: los botones eligen el chat del celular (script.js, [data-escenas]).
+         Cambia solo cada 12 s mientras se ve; un clic lo detiene. Sin JS se queda en el primero. -->
+    <section class="banda-casos" id="box-whatsapp" aria-labelledby="box-whatsapp-titulo">
+      <div class="aurora" aria-hidden="true"><span class="aurora-1"></span><span class="aurora-2"></span><span class="aurora-3"></span><span class="aurora-puntos"></span></div>
+      <div class="container banda-casos-grid" data-escenas data-activa="0">
+        <div class="banda-casos-texto">
+          <span class="banda-kicker">Cliente · Box Santillana</span>
+          <h2 id="box-whatsapp-titulo">Así atiende Box Santillana su WhatsApp con closr</h2>
+          <p class="banda-lead">Al box le escriben a cualquier hora: antes de la clase de las 7, durante la de las 19, a medianoche. El agente responde solo, con la información del box, y le pasa al equipo lo que necesita a una persona.</p>
+          <div class="casos-lista" role="group" aria-label="Situaciones">
+          <button type="button" class="caso-btn" data-ir="0" aria-pressed="true"><img src="/images/v2/iconos-3d/ofertas-128.webp" alt="" width="44" height="44" loading="lazy" decoding="async" /><span><strong>Elegir plan</strong><small>Según cuántos días puede venir</small></span></button>
+          <button type="button" class="caso-btn" data-ir="1" aria-pressed="false"><img src="/images/v2/iconos-3d/deals-128.webp" alt="" width="44" height="44" loading="lazy" decoding="async" /><span><strong>Clase de prueba</strong><small>Entrega el pase, válido 7 días</small></span></button>
+          <button type="button" class="caso-btn" data-ir="2" aria-pressed="false"><img src="/images/v2/iconos-3d/posponer-128.webp" alt="" width="44" height="44" loading="lazy" decoding="async" /><span><strong>Cambio de clase</strong><small>Toma la nueva y libera el cupo</small></span></button>
+          <button type="button" class="caso-btn" data-ir="3" aria-pressed="false"><img src="/images/v2/iconos-3d/cerrar-128.webp" alt="" width="44" height="44" loading="lazy" decoding="async" /><span><strong>Llegada con QR</strong><small>Marca la asistencia en la entrada</small></span></button>
+          <button type="button" class="caso-btn" data-ir="4" aria-pressed="false"><img src="/images/v2/iconos-3d/tareas-128.webp" alt="" width="44" height="44" loading="lazy" decoding="async" /><span><strong>Clase suelta</strong><small>La anota y manda cómo pagar</small></span></button>
+          <button type="button" class="caso-btn" data-ir="5" aria-pressed="false"><img src="/images/v2/iconos-3d/asignar-128.webp" alt="" width="44" height="44" loading="lazy" decoding="async" /><span><strong>Plan sin clases</strong><small>Avisa al equipo para activarlo</small></span></button>
           </div>
-        <figure class="chat-demo">
-          <figcaption>Conversación de ejemplo (gimnasio y valores ficticios)</figcaption>
-          <p class="chat-in"><span class="chat-who">Interesada · 23:12</span>hola! tienen clases de pilates? cuánto sale el mes?</p>
-          <p class="chat-out"><span class="chat-who">Agente de IA</span>¡Hola! Sí, tenemos pilates martes y jueves a las 19:00. El plan mensual libre cuesta $45.000. ¿Quieres venir a una clase de prueba? Te dejo el link para reservarla.</p>
-          <p class="chat-in"><span class="chat-who">Interesada · 23:13</span>ya, el jueves!</p>
-          <p class="chat-out"><span class="chat-who">Agente de IA</span>Perfecto. Reserva aquí tu clase del jueves y te esperamos 10 minutos antes.</p>
-        </figure>
+        </div>
+        <div class="casos-tel">
+          <div class="telefono" role="img" aria-label="Celular con un chat de ejemplo">
+            <div class="tel-pantalla">
+              <span class="tel-isla" aria-hidden="true"></span>
+            <div class="tel-escena" data-escena="0">
+              <div class="tel-top">
+                <span class="tel-avatar" aria-hidden="true">C</span>
+                <span><strong>Cata</strong><small>WhatsApp de Box Santillana · responde closr</small></span>
+              </div>
+              <div class="tel-hilo">
+                <span class="tel-dia" aria-hidden="true">Hoy</span>
+                <p class="tel-msg tel-in m1">hola! quiero volver a entrenar, pero puedo ir 2 días a la semana nomás 🙈<time>21:40</time></p>
+                <p class="tel-msg tel-out m2"><b class="tel-ia">IA</b>¡Hola Cata! Qué bueno que vuelvas 😊 Eliges un plan según cuántas veces vienes a la semana y reservas tus clases en la app. Para 2 veces te queda perfecto el <strong>Flexible</strong>: 8 clases al mes.<span class="tel-link">Ver los planes</span><time>21:40</time></p>
+                <p class="tel-msg tel-in m3">buenísimo, ¿cómo me inscribo?<time>21:41</time></p>
+                <p class="tel-msg tel-out m4"><b class="tel-ia">IA</b>Paso 1: creas tu cuenta en la web.<br />Paso 2: en Planes eliges el Flexible y subes el comprobante.<br />Paso 3: reservas tus clases en Agenda 💪<time>21:41</time></p>
+              </div>
+            </div>
+            <div class="tel-escena" data-escena="1">
+              <div class="tel-top">
+                <span class="tel-avatar" aria-hidden="true">S</span>
+                <span><strong>Seba</strong><small>WhatsApp de Box Santillana · responde closr</small></span>
+              </div>
+              <div class="tel-hilo">
+                <span class="tel-dia" aria-hidden="true">Hoy</span>
+                <p class="tel-msg tel-in m1">hola! quiero probar una clase antes de inscribirme, ¿se puede? 🙏<time>22:47</time></p>
+                <p class="tel-msg tel-out m2"><b class="tel-ia">IA</b>¡Obvio! Te dejé tu pase para la clase de prueba: eliges la disciplina y el horario, y lo muestras en la entrada. Vale por 7 días 💪<span class="tel-link">Ver mi pase</span><time>22:47</time></p>
+                <p class="tel-msg tel-in m3">¿y si no alcanzo a ir esta semana?<time>22:48</time></p>
+                <p class="tel-msg tel-out m4"><b class="tel-ia">IA</b>¡Sin problema! Si se te vence sin usarlo, me escribes y te dejo uno nuevo 🙌<time>22:48</time></p>
+              </div>
+            </div>
+            <div class="tel-escena" data-escena="2">
+              <div class="tel-top">
+                <span class="tel-avatar" aria-hidden="true">F</span>
+                <span><strong>Fran</strong><small>WhatsApp de Box Santillana · responde closr</small></span>
+              </div>
+              <div class="tel-hilo">
+                <span class="tel-dia" aria-hidden="true">Hoy</span>
+                <p class="tel-msg tel-in m1">no alcanzo a llegar a las 18:00 😩 ¿puedo ir a la de las 20:00?<time>17:32</time></p>
+                <p class="tel-msg tel-out m2"><b class="tel-ia">IA</b>¡Claro, Fran! Queda cupo a las 20:00. ¿Te cambio y libero tu cupo de las 18:00?<time>17:32</time></p>
+                <p class="tel-msg tel-in m3">sí porfa 🙏<time>17:33</time></p>
+                <p class="tel-msg tel-out m4"><b class="tel-ia">IA</b>Listo ✅ Quedaste en la clase de las 20:00. ¡Nos vemos en la noche!<time>17:33</time></p>
+              </div>
+            </div>
+            <div class="tel-escena" data-escena="3">
+              <div class="tel-top">
+                <span class="tel-avatar" aria-hidden="true">N</span>
+                <span><strong>Nico</strong><small>WhatsApp de Box Santillana · responde closr</small></span>
+              </div>
+              <div class="tel-hilo">
+                <span class="tel-dia" aria-hidden="true">Hoy</span>
+                <p class="tel-msg tel-in m1">Hola, llegué a la clase (código ••••)<time>18:56</time></p>
+                <p class="tel-msg tel-out m2"><b class="tel-ia">IA</b>¡Bienvenido, Nico! 💪 Quedaste presente en la clase de CrossFit de las 19:00.<time>18:56</time></p>
+                <p class="tel-msg tel-out m3"><b class="tel-ia">IA</b>Te recuerdo que tu plan vence el viernes; lo renuevas aquí.<span class="tel-link">Renovar mi plan</span><time>18:56</time></p>
+                <p class="tel-msg tel-in m4">dale, gracias!<time>18:57</time></p>
+              </div>
+            </div>
+            <div class="tel-escena" data-escena="4">
+              <div class="tel-top">
+                <span class="tel-avatar" aria-hidden="true">J</span>
+                <span><strong>Javiera</strong><small>WhatsApp de Box Santillana · responde closr</small></span>
+              </div>
+              <div class="tel-hilo">
+                <span class="tel-dia" aria-hidden="true">Hoy</span>
+                <p class="tel-msg tel-in m1">hola! ¿puedo ir a una sola clase hoy? 🙌<time>12:10</time></p>
+                <p class="tel-msg tel-out m2"><b class="tel-ia">IA</b>¡Claro! Hoy quedan cupos en CrossFit a las 19:00 y a las 20:00. ¿A cuál vas? Pásame tu nombre y apellido.<time>12:10</time></p>
+                <p class="tel-msg tel-in m3">a la de las 20! Javiera Soto<time>12:11</time></p>
+                <p class="tel-msg tel-out m4"><b class="tel-ia">IA</b>¡Listo, Javiera! Quedaste anotada a las 20:00. Te dejo los datos para transferir y el link para subir el comprobante. Si no alcanzas, pagas en efectivo al coach al llegar.<span class="tel-link">Subir comprobante</span><time>12:11</time></p>
+              </div>
+            </div>
+            <div class="tel-escena" data-escena="5">
+              <div class="tel-top">
+                <span class="tel-avatar" aria-hidden="true">C</span>
+                <span><strong>Caro</strong><small>WhatsApp de Box Santillana · responde closr</small></span>
+              </div>
+              <div class="tel-hilo">
+                <span class="tel-dia" aria-hidden="true">Hoy</span>
+                <p class="tel-msg tel-in m1">no me deja agendar 😩<time>07:15</time></p>
+                <p class="tel-msg tel-out m2"><b class="tel-ia">IA</b>Uy, se te acabaron las clases de tu plan 😅 ¿Ya renovaste? Si ya pagaste, le aviso al equipo para que te lo active al tiro.<time>07:15</time></p>
+                <p class="tel-msg tel-in m3">sí, pagué ayer!<time>07:16</time></p>
+                <p class="tel-msg tel-out m4"><b class="tel-ia">IA</b>¡Gracias por avisar! Perdón por la traba. Ya le avisé al equipo para que te active el plan y te escriben apenas quede listo. ¿A qué clase querías ir?<time>07:16</time></p>
+              </div>
+            </div>
+            </div>
+          </div>
+          <p class="caso-nota">Así responde el agente del box. Cambiamos los nombres de los socios y no mostramos precios.</p>
         </div>
       </div>
     </section>
@@ -210,7 +299,7 @@
             <p class="pilot-meta">Hyrox, funcional y boxeo · El Monte, Región Metropolitana · crossfitsantillana.cl</p>
           </header>
           <div class="pilot-body">
-            <p>Por WhatsApp, el agente responde horarios y planes, entrega el link para tomar la clase de prueba y ayuda a los alumnos a cambiarse de clase. Cuando alguien necesita a una persona, la conversación pasa al equipo del box.</p>
+            <p>Por WhatsApp e Instagram, el agente responde horarios y planes, y recomienda uno según cuántos días quiere venir cada persona. Entrega el pase de la clase de prueba, ayuda a los socios a cambiarse de clase, marca la asistencia con el QR de la entrada y, para una clase suelta, da los datos de transferencia y el link para subir el comprobante. Cuando alguien necesita a una persona, la conversación pasa al equipo del box.</p>
             <p class="pilot-stat"><strong>62</strong> contactos nuevos atendidos por WhatsApp en 30 días <span>(14 de octubre al 13 de noviembre de 2026)</span></p>
           </div>
         </article>
@@ -221,9 +310,9 @@
       <div class="container">
         <h2>Cómo se pone en marcha</h2>
         <ol class="steps">
-          <li><h3>Conectamos tu número</h3><p>Lo dejamos en la API oficial de WhatsApp Business de Meta y te ayudamos con la verificación de tu negocio.</p></li>
-          <li><h3>Cargas tu box</h3><p>Horarios, planes, valores, el link de la clase de prueba y tu reglamento. El agente responde con eso.</p></li>
-          <li><h3>Pruebas y activas</h3><p>Conversas con el agente en modo prueba, eliges en qué etapas responde y lo activas. Puedes tomar cualquier chat cuando quieras.</p></li>
+          <li><img class="paso-i3d" src="/images/v2/iconos-3d/canales-128.webp" alt="" width="48" height="48" loading="lazy" decoding="async" /><h3>Conectamos tu número</h3><p>Lo dejamos en la API oficial de WhatsApp Business de Meta y te ayudamos con la verificación de tu negocio.</p></li>
+          <li><img class="paso-i3d" src="/images/v2/iconos-3d/biblioteca-128.webp" alt="" width="48" height="48" loading="lazy" decoding="async" /><h3>Cargas tu box</h3><p>Horarios, planes, valores, el link de la clase de prueba y tu reglamento. El agente responde con eso.</p></li>
+          <li><img class="paso-i3d" src="/images/v2/iconos-3d/agentes-ia-128.webp" alt="" width="48" height="48" loading="lazy" decoding="async" /><h3>Pruebas y activas</h3><p>Conversas con el agente en modo prueba, eliges en qué etapas responde y lo activas. Puedes tomar cualquier chat cuando quieras.</p></li>
         </ol>
       </div>
     </section>
@@ -347,6 +436,6 @@
     </div>
   </footer>
 
-  <script src="/script.js?v=20261115a"></script>
+  <script src="/script.js?v=20261205d"></script>
 </body>
 </html>
