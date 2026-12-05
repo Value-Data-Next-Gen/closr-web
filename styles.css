@@ -4755,11 +4755,11 @@ template { display: none; }
   appearance: none;
   border: 0;
   border-radius: 14px;
-  padding: 8px 12px;
+  padding: 8px 10px;
   background: transparent;
   color: rgba(255, 255, 255, .74);
   font: inherit;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1.2;
   cursor: pointer;

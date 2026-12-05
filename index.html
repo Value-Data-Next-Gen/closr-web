@@ -188,7 +188,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=20261205f" />
+  <link rel="stylesheet" href="styles.css?v=20261205g" />
 </head>
 
 <body>
@@ -283,13 +283,13 @@
            detienen el cambio). Sin JS o con movimiento reducido se queda en el primero.
            Los del Box son ejemplos armados con lo que hace su agente de producción (scripts
            planes_ y cambiar_clase_box_santillana de closr-backend), sin nombres reales ni precios.
-           Perrulos es una idea: sus reglas de reserva (minutas del 6-nov y 3-dic-2026). Para quitarla,
-           revertir el commit "Perrulos". -->
+           El tercero es una idea anónima para una peluquería canina: situaciones típicas del rubro,
+           sin nombre de negocio ni sus reglas. -->
       <div class="hero-escena" id="heroEscena" data-activa="0">
         <div class="escena-tabs" role="group" aria-label="Ejemplos de conversaciones">
           <button type="button" class="escena-tab" data-ir="0" aria-pressed="true">Box<span class="tab-largo"> Santillana</span>: planes</button>
           <button type="button" class="escena-tab" data-ir="1" aria-pressed="false">Box<span class="tab-largo"> Santillana</span>: cambio de clase</button>
-          <button type="button" class="escena-tab" data-ir="2" aria-pressed="false">Perrulos: idea</button>
+          <button type="button" class="escena-tab" data-ir="2" aria-pressed="false">Peluquería<span class="tab-largo"> canina</span></button>
         </div>
         <img class="i3d i3d-1" src="images/v2/iconos-3d/chats-256.webp" alt="" width="256" height="256" decoding="async" />
         <img class="i3d i3d-2" src="images/v2/iconos-3d/agentes-ia-256.webp" alt="" width="256" height="256" decoding="async" />
@@ -326,14 +326,14 @@
             </div>
             <div class="tel-escena" data-escena="2">
               <div class="tel-top">
-                <span class="tel-avatar" aria-hidden="true">S</span>
-                <span><strong>Sofi</strong><small>WhatsApp de Perrulos · responde closr</small></span>
+                <span class="tel-avatar" aria-hidden="true">V</span>
+                <span><strong>Vale</strong><small>WhatsApp de la peluquería · responde closr</small></span>
               </div>
               <div class="tel-hilo">
                 <span class="tel-dia" aria-hidden="true">Hoy</span>
-                <p class="tel-msg tel-in m1">hola! tengo hora para el Bruno el sábado a las 11, ¿se puede cambiar? 🐶<time>19:05</time></p>
-                <p class="tel-msg tel-out m2"><b class="tel-ia">IA</b>¡Hola Sofi! Como faltan más de 24 horas, puedes reagendar una vez, dentro de los 10 días siguientes, y tu abono se mantiene 🐾<time>19:05</time></p>
-                <p class="tel-msg tel-out m3"><b class="tel-ia">IA</b>Le paso tu mensaje al equipo para que te ofrezca el mejor bloque para Bruno.<time>19:05</time></p>
+                <p class="tel-msg tel-in m1">hola! tenía hora para el Toby el sábado, pero me salió algo 😩 ¿se puede cambiar? 🐶<time>19:05</time></p>
+                <p class="tel-msg tel-out m2"><b class="tel-ia">IA</b>¡Hola Vale! Sí, avisando con tiempo la hora se puede cambiar y tu abono queda guardado 🐾<time>19:05</time></p>
+                <p class="tel-msg tel-out m3"><b class="tel-ia">IA</b>Le paso tu mensaje al equipo para que te ofrezca otro horario para Toby.<time>19:05</time></p>
                 <p class="tel-msg tel-in m4">¡gracias! 🙌<time>19:06</time></p>
               </div>
             </div>
@@ -343,11 +343,11 @@
         <div class="hero-aviso aviso-2" data-escena="0" aria-hidden="true"><img src="images/v2/iconos-3d/plantillas-128.webp" alt="" width="40" height="40" /><span><strong>Pasos para inscribirse</strong>Los mismos que usa el dueño del box</span></div>
         <div class="hero-aviso aviso-1" data-escena="1" aria-hidden="true"><img src="images/v2/iconos-3d/posponer-128.webp" alt="" width="40" height="40" /><span><strong>Clase cambiada</strong>De las 18:00 a las 20:00, en la agenda del box</span></div>
         <div class="hero-aviso aviso-2" data-escena="1" aria-hidden="true"><img src="images/v2/iconos-3d/avisos-128.webp" alt="" width="40" height="40" /><span><strong>Cupo liberado</strong>Otro socio puede tomar las 18:00</span></div>
-        <div class="hero-aviso aviso-1" data-escena="2" aria-hidden="true"><img src="images/v2/iconos-3d/asignar-128.webp" alt="" width="40" height="40" /><span><strong>Pasó a una persona</strong>En Perrulos, cada cambio de hora lo ve el equipo</span></div>
-        <div class="hero-aviso aviso-2" data-escena="2" aria-hidden="true"><img src="images/v2/iconos-3d/nota-interna-128.webp" alt="" width="40" height="40" /><span><strong>Nota para el equipo</strong>Bruno, sábado 11:00, quiere cambiar la hora</span></div>
+        <div class="hero-aviso aviso-1" data-escena="2" aria-hidden="true"><img src="images/v2/iconos-3d/asignar-128.webp" alt="" width="40" height="40" /><span><strong>Pasó a una persona</strong>El equipo elige el nuevo horario</span></div>
+        <div class="hero-aviso aviso-2" data-escena="2" aria-hidden="true"><img src="images/v2/iconos-3d/nota-interna-128.webp" alt="" width="40" height="40" /><span><strong>Nota para el equipo</strong>Toby, sábado: quiere cambiar la hora</span></div>
         <p class="escena-nota" data-escena="0">Ejemplo basado en lo que hace el agente de Box Santillana.</p>
         <p class="escena-nota" data-escena="1">Ejemplo basado en lo que hace el agente de Box Santillana.</p>
-        <p class="escena-nota" data-escena="2">Idea para Perrulos, peluquería canina, con sus reglas de reserva. Todavía no usa closr.</p>
+        <p class="escena-nota" data-escena="2">Idea para una peluquería canina. Las reglas de reserva las pone cada negocio.</p>
       </div>
     </div>
   </section>
@@ -840,19 +840,19 @@
           </div>
         </article>
 
-        <!-- Idea, no cliente: Perrulos todavía no usa closr. Solo reglas que ve un cliente de Perrulos. -->
+        <!-- Idea anónima, no es cliente: situaciones típicas de una peluquería canina, sin nombre de negocio. -->
         <article class="pilot-card pilot-idea">
           <header class="pilot-head">
             <span class="pilot-badge">Idea</span>
-            <h3>Perrulos</h3>
-            <p class="pilot-meta">Peluquería canina · lo que closr podría hacer</p>
+            <h3>Peluquería canina</h3>
+            <p class="pilot-meta">Lo que closr podría hacer en un negocio así</p>
           </header>
           <div class="pilot-body">
             <p>
-              Las horas se reservan con abono y los cambios se conversan caso a caso por WhatsApp. closr
-              podría responder al tiro las reglas que ya tienen (cambiar la hora con más de 24 horas de
-              aviso, una vez y dentro de los 10 días siguientes), mandar los datos para el abono y pasarle
-              cada cambio al equipo con una nota lista para elegir el bloque.
+              Por WhatsApp llegan todo el día las mismas preguntas: cuánto sale según el tamaño y el
+              pelaje, si hay hora el sábado, si se puede cambiar una reserva o a qué hora se retira al
+              perro. closr podría responderlas con las reglas del local, mandar los datos para el abono
+              y pasarle cada cambio de hora al equipo con una nota lista para elegir el horario.
             </p>
           </div>
         </article>
