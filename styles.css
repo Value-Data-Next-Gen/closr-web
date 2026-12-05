@@ -4646,3 +4646,27 @@ template { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .price-card.featured::before { display: none; }
 }
+
+/* ---------- Embudo que avanza ----------
+   Idea de "Sticky Scroll Reveal" (21st.dev), en chico y sin fijar la sección: al aparecer la
+   banda, la etapa activa recorre Nuevo → Conversando → Cotizando y se queda ahí, y después
+   aparece la nota que lo explica. Lo apagado vive solo en los keyframes: sin JS (sin
+   is-visible) se ve el estado final, con Cotizando encendida. */
+@keyframes etapa-pasa {
+  0%, 100% { background: rgba(255, 255, 255, .06); color: rgba(255, 255, 255, .92); border-color: rgba(255, 255, 255, .28); }
+  35%, 60% { background: rgba(255, 255, 255, .92); color: var(--indigo-dark); border-color: #FFFFFF; }
+}
+@keyframes etapa-llega {
+  from { background: rgba(255, 255, 255, .06); color: rgba(255, 255, 255, .92); border-color: rgba(255, 255, 255, .28); transform: scale(.96); }
+  to   { background: #FFFFFF; color: var(--indigo-dark); border-color: #FFFFFF; transform: none; }
+}
+.funnel-band.is-visible .funnel-steps li:nth-child(1) { animation: etapa-pasa .8s ease .5s both; }
+.funnel-band.is-visible .funnel-steps li:nth-child(2) { animation: etapa-pasa .8s ease 1s both; }
+.funnel-band.is-visible .funnel-steps li.is-active { animation: etapa-llega .5s var(--ease-entrada) 1.5s both; }
+.funnel-band.is-visible .funnel-note { animation: bloque-entra .9s var(--ease-entrada) 1.9s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .funnel-band.is-visible .funnel-steps li,
+  .funnel-band.is-visible .funnel-steps li.is-active,
+  .funnel-band.is-visible .funnel-note { animation: none; }
+}
