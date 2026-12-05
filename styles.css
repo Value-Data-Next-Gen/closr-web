@@ -4961,3 +4961,98 @@ template { display: none; }
   .escena-tab .tab-largo { display: none; }
 }
 
+/* =====================================================================
+   Bandas de casos (5-dic-2026): fondo oscuro con aurora, botones con íconos 3D a la izquierda y el
+   celular del hero a la derecha. Las usan /gimnasios (Box Santillana) y el landing (#peluqueria).
+   [data-escenas][data-activa] elige el chat; script.js lo cambia y los botones lo fijan.
+   ===================================================================== */
+[data-escenas][data-activa="0"] .tel-escena[data-escena="0"],
+[data-escenas][data-activa="1"] .tel-escena[data-escena="1"],
+[data-escenas][data-activa="2"] .tel-escena[data-escena="2"],
+[data-escenas][data-activa="3"] .tel-escena[data-escena="3"],
+[data-escenas][data-activa="4"] .tel-escena[data-escena="4"],
+[data-escenas][data-activa="5"] .tel-escena[data-escena="5"] { display: flex; }
+.tel-msg.m5 { animation-delay: 5.2s; }
+
+.banda-casos {
+  position: relative;
+  overflow: hidden;
+  padding: 104px 0;
+  background: #0B1020;
+  color: #FFFFFF;
+}
+.banda-casos .container { position: relative; z-index: 1; }
+.banda-casos-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: 56px;
+  align-items: center;
+}
+.banda-kicker {
+  display: inline-flex;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .14);
+  color: #C7D2FE;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.banda-casos h2 {
+  margin: 18px 0 14px;
+  color: #FFFFFF;
+  font-size: clamp(30px, 3.6vw, 46px);
+  line-height: 1.08;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+.banda-lead { max-width: 560px; color: rgba(255, 255, 255, .78); font-size: 17px; line-height: 1.6; }
+.casos-lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 30px;
+}
+.caso-btn {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .05);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .16s ease-out;
+}
+.caso-btn img { flex-shrink: 0; width: 44px; height: 44px; }
+.caso-btn strong { display: block; color: #FFFFFF; font-size: 15px; line-height: 1.25; }
+.caso-btn small { display: block; margin-top: 2px; color: rgba(255, 255, 255, .66); font-size: 13px; line-height: 1.35; }
+.caso-btn:hover { background: rgba(255, 255, 255, .09); }
+.caso-btn:active { transform: scale(.98); }
+.caso-btn:focus-visible { outline: 2px solid #A5B4FC; outline-offset: 2px; }
+.caso-btn[aria-pressed="true"] {
+  background: rgba(99, 102, 241, .22);
+  border-color: rgba(165, 180, 252, .6);
+  box-shadow: 0 12px 32px -14px rgba(99, 102, 241, .8);
+}
+.casos-tel { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.caso-nota { max-width: 320px; margin: 0; color: rgba(255, 255, 255, .6); font-size: 12.5px; line-height: 1.5; text-align: center; }
+.case-link + .case-link { margin-left: 16px; }
+@media (max-width: 920px) {
+  .banda-casos { padding: 72px 0; }
+  .banda-casos-grid { grid-template-columns: 1fr; gap: 32px; }
+}
+@media (max-width: 560px) {
+  .casos-lista { gap: 8px; }
+  .caso-btn { gap: 8px; padding: 9px 10px; border-radius: 14px; }
+  .caso-btn img { width: 32px; height: 32px; }
+  .caso-btn strong { font-size: 13.5px; }
+  .caso-btn small { display: none; }
+}
+

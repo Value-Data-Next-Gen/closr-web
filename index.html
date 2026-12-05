@@ -188,7 +188,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=20261205g" />
+  <link rel="stylesheet" href="styles.css?v=20261205h" />
 </head>
 
 <body>
@@ -281,11 +281,11 @@
 
       <!-- Ejemplos en el celular: script.js los alterna cada 12 s y los botones eligen uno (y
            detienen el cambio). Sin JS o con movimiento reducido se queda en el primero.
-           Los del Box son ejemplos armados con lo que hace su agente de producción (scripts
-           planes_ y cambiar_clase_box_santillana de closr-backend), sin nombres reales ni precios.
+           Los del Box muestran flujos que su agente atiende en producción (planes y cambio de clase),
+           con los nombres cambiados y sin precios.
            El tercero es una idea anónima para una peluquería canina: situaciones típicas del rubro,
            sin nombre de negocio ni sus reglas. -->
-      <div class="hero-escena" id="heroEscena" data-activa="0">
+      <div class="hero-escena" id="heroEscena" data-escenas data-activa="0">
         <div class="escena-tabs" role="group" aria-label="Ejemplos de conversaciones">
           <button type="button" class="escena-tab" data-ir="0" aria-pressed="true">Box<span class="tab-largo"> Santillana</span>: planes</button>
           <button type="button" class="escena-tab" data-ir="1" aria-pressed="false">Box<span class="tab-largo"> Santillana</span>: cambio de clase</button>
@@ -331,8 +331,8 @@
               </div>
               <div class="tel-hilo">
                 <span class="tel-dia" aria-hidden="true">Hoy</span>
-                <p class="tel-msg tel-in m1">hola! tenía hora para el Toby el sábado, pero me salió algo 😩 ¿se puede cambiar? 🐶<time>19:05</time></p>
-                <p class="tel-msg tel-out m2"><b class="tel-ia">IA</b>¡Hola Vale! Sí, avisando con tiempo la hora se puede cambiar y tu abono queda guardado 🐾<time>19:05</time></p>
+                <p class="tel-msg tel-in m1">hola! tengo hora para el Toby el sábado, ¿la puedo cambiar? 🐶<time>19:05</time></p>
+                <p class="tel-msg tel-out m2"><b class="tel-ia">IA</b>¡Hola Vale! Como faltan más de 24 horas, sí: puedes cambiarla una vez, dentro de los 10 días siguientes, y tu abono se mantiene 🐾<time>19:05</time></p>
                 <p class="tel-msg tel-out m3"><b class="tel-ia">IA</b>Le paso tu mensaje al equipo para que te ofrezca otro horario para Toby.<time>19:05</time></p>
                 <p class="tel-msg tel-in m4">¡gracias! 🙌<time>19:06</time></p>
               </div>
@@ -345,9 +345,9 @@
         <div class="hero-aviso aviso-2" data-escena="1" aria-hidden="true"><img src="images/v2/iconos-3d/avisos-128.webp" alt="" width="40" height="40" /><span><strong>Cupo liberado</strong>Otro socio puede tomar las 18:00</span></div>
         <div class="hero-aviso aviso-1" data-escena="2" aria-hidden="true"><img src="images/v2/iconos-3d/asignar-128.webp" alt="" width="40" height="40" /><span><strong>Pasó a una persona</strong>El equipo elige el nuevo horario</span></div>
         <div class="hero-aviso aviso-2" data-escena="2" aria-hidden="true"><img src="images/v2/iconos-3d/nota-interna-128.webp" alt="" width="40" height="40" /><span><strong>Nota para el equipo</strong>Toby, sábado: quiere cambiar la hora</span></div>
-        <p class="escena-nota" data-escena="0">Ejemplo basado en lo que hace el agente de Box Santillana.</p>
-        <p class="escena-nota" data-escena="1">Ejemplo basado en lo que hace el agente de Box Santillana.</p>
-        <p class="escena-nota" data-escena="2">Idea para una peluquería canina. Las reglas de reserva las pone cada negocio.</p>
+        <p class="escena-nota" data-escena="0">Así atiende Box Santillana con closr (nombres cambiados).</p>
+        <p class="escena-nota" data-escena="1">Así atiende Box Santillana con closr (nombres cambiados).</p>
+        <p class="escena-nota" data-escena="2">Idea para una peluquería canina, con situaciones reales del rubro. Todavía no usa closr.</p>
       </div>
     </div>
   </section>
@@ -849,11 +849,12 @@
           </header>
           <div class="pilot-body">
             <p>
-              Por WhatsApp llegan todo el día las mismas preguntas: cuánto sale según el tamaño y el
-              pelaje, si hay hora el sábado, si se puede cambiar una reserva o a qué hora se retira al
-              perro. closr podría responderlas con las reglas del local, mandar los datos para el abono
-              y pasarle cada cambio de hora al equipo con una nota lista para elegir el horario.
+              Abonos por transferencia que hay que confirmar, pagos con tarjeta que fallan y dejan la hora
+              tomada, cambios de hora que se ven caso a caso y extras como el lavado de dientes o el retiro
+              tarde. closr podría responder con las reglas del local, mandar los datos para el abono y
+              pasarle al equipo cada caso con una nota lista.
             </p>
+            <a class="case-link" href="#peluqueria">Ver los chats de ejemplo</a>
           </div>
         </article>
       </div>
@@ -861,6 +862,101 @@
       <div class="cases-cta">
         <p>¿Tienes un negocio parecido? Te mostramos en 15 minutos cómo funcionaría en el tuyo.</p>
         <a href="#cta" class="btn btn-primary btn-sm">Agenda una demo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Idea anónima, no es cliente: situaciones reales de una peluquería canina (reservas, abonos, pagos,
+       cambios de hora, extras). Sin nombre del negocio, de su equipo, bancos ni medios de pago.
+       Componente .banda-casos: los botones eligen el chat del celular (script.js, [data-escenas]).
+       Cambia solo cada 12 s mientras se ve; un clic lo detiene. Sin JS se queda en el primero. -->
+  <section class="banda-casos" id="peluqueria" aria-labelledby="peluqueria-titulo">
+    <div class="aurora" aria-hidden="true"><span class="aurora-1"></span><span class="aurora-2"></span><span class="aurora-3"></span><span class="aurora-puntos"></span></div>
+    <div class="container banda-casos-grid" data-escenas data-activa="0">
+      <div class="banda-casos-texto">
+        <span class="banda-kicker">Idea · Peluquería canina</span>
+        <h2 id="peluqueria-titulo">Reservas, abonos y cambios de hora, ordenados por WhatsApp</h2>
+        <p class="banda-lead">En una peluquería canina el WhatsApp se llena de abonos por confirmar, pagos que fallan y cambios de hora que hay que ver caso a caso. Así podría atenderlo closr, con las reglas del local.</p>
+        <div class="casos-lista" role="group" aria-label="Situaciones">
+        <button type="button" class="caso-btn" data-ir="0" aria-pressed="true"><img src="/images/v2/iconos-3d/tareas-128.webp" alt="" width="44" height="44" loading="lazy" decoding="async" /><span><strong>Reservar y abonar</strong><small>Datos para transferir y comprobante</small></span></button>
+        <button type="button" class="caso-btn" data-ir="1" aria-pressed="false"><img src="/images/v2/iconos-3d/avisos-128.webp" alt="" width="44" height="44" loading="lazy" decoding="async" /><span><strong>Pago con error</strong><small>La hora quedó tomada y no se pagó</small></span></button>
+        <button type="button" class="caso-btn" data-ir="2" aria-pressed="false"><img src="/images/v2/iconos-3d/posponer-128.webp" alt="" width="44" height="44" loading="lazy" decoding="async" /><span><strong>Cambiar la hora</strong><small>Con más de 24 horas de aviso</small></span></button>
+        <button type="button" class="caso-btn" data-ir="3" aria-pressed="false"><img src="/images/v2/iconos-3d/asignar-128.webp" alt="" width="44" height="44" loading="lazy" decoding="async" /><span><strong>Menos de 24 horas</strong><small>El equipo revisa cada caso</small></span></button>
+        <button type="button" class="caso-btn" data-ir="4" aria-pressed="false"><img src="/images/v2/iconos-3d/ofertas-128.webp" alt="" width="44" height="44" loading="lazy" decoding="async" /><span><strong>Extras y retiro</strong><small>Lavado de dientes, retiro tarde</small></span></button>
+        </div>
+      </div>
+      <div class="casos-tel">
+        <div class="telefono" role="img" aria-label="Celular con un chat de ejemplo">
+          <div class="tel-pantalla">
+            <span class="tel-isla" aria-hidden="true"></span>
+          <div class="tel-escena" data-escena="0">
+            <div class="tel-top">
+              <span class="tel-avatar" aria-hidden="true">D</span>
+              <span><strong>Dani</strong><small>WhatsApp de la peluquería · responde closr</small></span>
+            </div>
+            <div class="tel-hilo">
+              <span class="tel-dia" aria-hidden="true">Hoy</span>
+              <p class="tel-msg tel-in m1">hola! reservé por la web para el sábado con la Mila, ¿cómo pago el abono? 🐶<time>21:18</time></p>
+              <p class="tel-msg tel-out m2"><b class="tel-ia">IA</b>¡Hola Dani! Te dejo los datos para transferir el abono 🐾 Cuando transfieras, mándame el comprobante y el equipo confirma tu hora.<span class="tel-link">Datos para transferir</span><time>21:18</time></p>
+              <p class="tel-msg tel-in m3">listo, ahí va el comprobante 📎<time>21:25</time></p>
+              <p class="tel-msg tel-out m4"><b class="tel-ia">IA</b>¡Gracias! Se lo paso al equipo para que valide el abono y te confirme la hora del sábado.<time>21:25</time></p>
+            </div>
+          </div>
+          <div class="tel-escena" data-escena="1">
+            <div class="tel-top">
+              <span class="tel-avatar" aria-hidden="true">P</span>
+              <span><strong>Pía</strong><small>WhatsApp de la peluquería · responde closr</small></span>
+            </div>
+            <div class="tel-hilo">
+              <span class="tel-dia" aria-hidden="true">Hoy</span>
+              <p class="tel-msg tel-in m1">intenté pagar con tarjeta, me dio error y ahora la hora me aparece tomada 😩<time>10:42</time></p>
+              <p class="tel-msg tel-out m2"><b class="tel-ia">IA</b>Uf, perdón por el enredo 🙏 Le paso tu caso al equipo para que revise el pago y te confirme o libere la hora.<time>10:42</time></p>
+              <p class="tel-msg tel-out m3"><b class="tel-ia">IA</b>Si prefieres, también puedes abonar por transferencia y te confirman con el comprobante.<time>10:42</time></p>
+              <p class="tel-msg tel-in m4">ya, gracias!<time>10:44</time></p>
+            </div>
+          </div>
+          <div class="tel-escena" data-escena="2">
+            <div class="tel-top">
+              <span class="tel-avatar" aria-hidden="true">V</span>
+              <span><strong>Vale</strong><small>WhatsApp de la peluquería · responde closr</small></span>
+            </div>
+            <div class="tel-hilo">
+              <span class="tel-dia" aria-hidden="true">Hoy</span>
+              <p class="tel-msg tel-in m1">hola! tengo hora para el Toby el sábado, ¿la puedo cambiar? 🐶<time>19:05</time></p>
+              <p class="tel-msg tel-out m2"><b class="tel-ia">IA</b>¡Hola Vale! Como faltan más de 24 horas, sí: puedes cambiarla una vez, dentro de los 10 días siguientes, y tu abono se mantiene 🐾<time>19:05</time></p>
+              <p class="tel-msg tel-out m3"><b class="tel-ia">IA</b>Le paso tu mensaje al equipo para que te ofrezca otro horario para Toby.<time>19:05</time></p>
+              <p class="tel-msg tel-in m4">¡gracias! 🙌<time>19:06</time></p>
+            </div>
+          </div>
+          <div class="tel-escena" data-escena="3">
+            <div class="tel-top">
+              <span class="tel-avatar" aria-hidden="true">S</span>
+              <span><strong>Seba</strong><small>WhatsApp de la peluquería · responde closr</small></span>
+            </div>
+            <div class="tel-hilo">
+              <span class="tel-dia" aria-hidden="true">Hoy</span>
+              <p class="tel-msg tel-in m1">me salió algo y no puedo llevar a la Luna mañana 😢 ¿puedo cambiar la hora?<time>16:20</time></p>
+              <p class="tel-msg tel-out m2"><b class="tel-ia">IA</b>Lo siento 😔 Como faltan menos de 24 horas, por regla ya no se puede reagendar y el abono se pierde.<time>16:20</time></p>
+              <p class="tel-msg tel-out m3"><b class="tel-ia">IA</b>Igual le paso tu caso al equipo: ellos revisan cada situación.<time>16:20</time></p>
+              <p class="tel-msg tel-in m4">ok, gracias 🙏<time>16:21</time></p>
+            </div>
+          </div>
+          <div class="tel-escena" data-escena="4">
+            <div class="tel-top">
+              <span class="tel-avatar" aria-hidden="true">C</span>
+              <span><strong>Coni</strong><small>WhatsApp de la peluquería · responde closr</small></span>
+            </div>
+            <div class="tel-hilo">
+              <span class="tel-dia" aria-hidden="true">Hoy</span>
+              <p class="tel-msg tel-in m1">¿le pueden lavar los dientes también? ¿y a qué hora lo paso a buscar?<time>11:30</time></p>
+              <p class="tel-msg tel-out m2"><b class="tel-ia">IA</b>¡Sí! El lavado de dientes se suma a la misma atención y se paga al retirar 🐶<time>11:30</time></p>
+              <p class="tel-msg tel-out m3"><b class="tel-ia">IA</b>Te avisamos por aquí cuando esté listo. Si lo retiras más tarde de lo acordado, se suma un cargo por retiro tardío.<time>11:31</time></p>
+              <p class="tel-msg tel-in m4">perfecto, gracias!<time>11:31</time></p>
+            </div>
+          </div>
+          </div>
+        </div>
+        <p class="caso-nota">Idea con situaciones reales de una peluquería canina, que todavía no usa closr. Las reglas de reserva las pone cada negocio.</p>
       </div>
     </div>
   </section>
@@ -1178,6 +1274,6 @@
     <span class="wa-fab-label">¿Hablamos?</span>
   </a>
 
-  <script src="script.js?v=20261205c"></script>
+  <script src="script.js?v=20261205d"></script>
 </body>
 </html>

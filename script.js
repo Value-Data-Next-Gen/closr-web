@@ -585,28 +585,30 @@
   });
 })();
 
-// ---------- Hero A: ejemplos en el celular (5-dic-2026) ----------
-// #heroEscena[data-activa] elige qué chat se ve; el CSS muestra solo ese. Cambia cada 12 s
-// mientras la pestaña está a la vista. Un botón elige uno y detiene el cambio automático.
-// Con movimiento reducido no cambia solo. Sin JS se queda en el primero.
+// ---------- Celulares con chats de ejemplo (5-dic-2026) ----------
+// Cada [data-escenas][data-activa] elige qué chat se ve; el CSS muestra solo ese. Cambia cada 12 s
+// mientras está en pantalla y la pestaña a la vista. Un botón [data-ir] elige uno y detiene el
+// cambio automático. Con movimiento reducido no cambia solo. Sin JS se queda en el primero.
 (() => {
-  const escena = document.getElementById('heroEscena');
-  if (!escena) return;
-  const botones = Array.from(escena.querySelectorAll('.escena-tab'));
-  if (botones.length < 2) return;
   const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  let actual = 0;
-  let reloj = null;
-  const ir = (k) => {
-    actual = k;
-    escena.dataset.activa = String(k);
-    botones.forEach((b, j) => b.setAttribute('aria-pressed', j === k ? 'true' : 'false'));
-  };
-  botones.forEach((b, j) => b.addEventListener('click', () => {
-    if (reloj) { clearInterval(reloj); reloj = null; }
-    ir(j);
-  }));
-  if (!reduce) {
-    reloj = setInterval(() => { if (!document.hidden) ir((actual + 1) % botones.length); }, 12000);
-  }
+  document.querySelectorAll('[data-escenas]').forEach((escena) => {
+    const botones = Array.from(escena.querySelectorAll('[data-ir]'));
+    if (botones.length < 2) return;
+    let actual = 0;
+    let fijo = false;
+    let visible = true;
+    const ir = (k) => {
+      actual = k;
+      escena.dataset.activa = String(k);
+      botones.forEach((b, j) => b.setAttribute('aria-pressed', j === k ? 'true' : 'false'));
+    };
+    botones.forEach((b, j) => b.addEventListener('click', () => { fijo = true; ir(j); }));
+    if (reduce) return;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((e) => { visible = e[0].isIntersecting; }, { threshold: 0.3 }).observe(escena);
+    }
+    setInterval(() => {
+      if (!fijo && visible && !document.hidden) ir((actual + 1) % botones.length);
+    }, 12000);
+  });
 })();
