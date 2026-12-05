@@ -23,9 +23,6 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="/images/v2/closr-icono-512.png" />
 
-  <!-- Hero: se precarga para el LCP -->
-  <link rel="preload" as="image" href="images/v2/hero-noche-1600.webp"
-        imagesrcset="images/v2/hero-noche-900.webp 900w, images/v2/hero-noche-1600.webp 1600w" imagesizes="100vw" />
 
   <!-- Primary Meta Tags -->
   <title>closr | Agente de IA que vende por WhatsApp · Pymes en Chile</title>
@@ -192,7 +189,7 @@
   }
   </script>
 
-  <link rel="stylesheet" href="styles.css?v=20261205b" />
+  <link rel="stylesheet" href="styles.css?v=20261205v" />
 </head>
 
 <body>
@@ -232,39 +229,13 @@
   </header>
 
   <!-- ============ HERO ============ -->
-  <section class="hero hero-cosmic" id="hero" data-phase="noche">
-    <div class="cosmic-bg" aria-hidden="true">
-      <!-- Noche sin closr / día con closr: script.js alterna data-phase en la sección.
-           La foto de día (la misma calle de mañana, con los locales abiertos) va abajo y la de
-           noche encima; en el acto de día la de noche se desvanece. -->
-      <img
-        src="images/v2/hero-dia-1600.webp"
-        srcset="images/v2/hero-dia-900.webp 900w, images/v2/hero-dia-1600.webp 1600w"
-        sizes="100vw"
-        alt="" class="cosmic-img hero-photo hero-photo-day" width="1600" height="900"
-        decoding="async" fetchpriority="low" />
-      <img
-        src="images/v2/hero-noche-1600.webp"
-        srcset="images/v2/hero-noche-900.webp 900w, images/v2/hero-noche-1600.webp 1600w"
-        sizes="100vw"
-        alt="" class="cosmic-img hero-photo hero-photo-night" width="1600" height="900"
-        loading="eager" fetchpriority="high" />
-      <div class="cosmic-gradient"></div>
-      <div class="hero-day-shade"></div>
-
-      <!-- Íconos de canales flotando -->
-      <div class="floating-wa" aria-hidden="true">
-        <span class="wa-fly wa-1"><svg><use href="images/icons-v1.svg#i-wa"/></svg></span>
-        <span class="wa-fly wa-2"><svg><use href="images/icons-v1.svg#i-ig"/></svg></span>
-        <span class="wa-fly wa-3"><svg><use href="images/icons-v1.svg#i-wa"/></svg></span>
-        <span class="wa-fly wa-4"><svg><use href="images/icons-v1.svg#i-wa"/></svg></span>
-        <span class="wa-fly wa-5"><svg><use href="images/icons-v1.svg#i-ms"/></svg></span>
-        <span class="wa-fly wa-6"><svg><use href="images/icons-v1.svg#i-wa"/></svg></span>
-        <span class="wa-fly wa-7"><svg><use href="images/icons-v1.svg#i-ig"/></svg></span>
-        <span class="wa-fly wa-8"><svg><use href="images/icons-v1.svg#i-wa"/></svg></span>
-      </div>
+  <section class="hero hero-cosmic hero-aurora" id="hero">
+    <!-- PRUEBA, variante A (no publicar): fondo de aurora con los colores de la marca, un celular
+         con un chat de ejemplo de un box y los íconos 3D de la app (Codex) flotando alrededor. -->
+    <div class="aurora" aria-hidden="true">
+      <span class="aurora-1"></span><span class="aurora-2"></span><span class="aurora-3"></span>
+      <span class="aurora-puntos"></span>
     </div>
-
     <div class="container hero-split">
       <div class="hero-copy">
         <span class="hero-kicker-overlay entra entra-0">Agente de IA para vender por WhatsApp</span>
@@ -293,45 +264,30 @@
         </ul>
       </div>
 
-      <!-- Bandeja en vivo: script.js la anima en dos actos.
-           Noche, sin closr: llegan mensajes por WhatsApp e Instagram y nadie responde.
-           Día, con closr: abres en la mañana y la IA ya respondió, creó una tarea, pasó a una persona
-           lo que no le corresponde decidir y cerró una venta.
-           Sin JS se ve el estado estático de abajo (con closr). -->
-      <div class="hero-demo">
-      <div class="phase-switch" id="phaseSwitch" role="group" aria-label="Ver el ejemplo sin closr o con closr">
-        <button type="button" class="phase-btn" data-phase="noche" aria-pressed="true">
-          <svg width="16" height="16" aria-hidden="true"><use href="images/icons-v1.svg#t-moon"/></svg>
-          De noche, sin closr
-        </button>
-        <button type="button" class="phase-btn" data-phase="dia" aria-pressed="false">
-          <svg width="16" height="16" aria-hidden="true"><use href="images/icons-v1.svg#t-sun"/></svg>
-          De día, con closr
-        </button>
-      </div>
-      <div class="live-inbox" id="liveInbox" role="img"
-           aria-label="Ejemplo. Sin closr: de noche llegan mensajes por WhatsApp e Instagram y quedan sin respuesta. Con closr: en la mañana encuentras que el agente de IA respondió preguntas difíciles, creó una tarea, pasó a una persona lo que no le corresponde decidir y cerró una venta.">
-        <div class="live-head">
-          <span class="live-pulse" aria-hidden="true"></span>
-          <span class="live-title" id="liveTitle">Bandeja de closr</span>
-          <span class="live-clock" id="liveClock">09:00</span>
-        </div>
-        <div class="live-list" id="liveList">
-          <div class="live-card live-ig">
-            <div class="live-meta"><svg width="14" height="14"><use href="images/icons-v1.svg#i-ig"/></svg> @vale.mendez · Instagram</div>
-            <p class="live-in">vi las zapatillas blancas del último post, hay en 38? cuánto sale el envío a Temuco y cuándo llega?</p>
-            <p class="live-out"><span class="ai-tag">IA</span>Hola Vale, sí hay en 38 a $39.990. El envío a Temuco cuesta $4.500 y llega en 2 a 4 días hábiles. ¿Te mando el link de pago?</p>
-            <span class="live-done">Respondido por la IA</span>
-          </div>
-          <div class="live-card live-wa">
-            <div class="live-meta"><svg width="14" height="14"><use href="images/icons-v1.svg#i-wa"/></svg> Carolina · WhatsApp</div>
-            <p class="live-in">hola!! el polerón rojo en M lo tienen? es para regalo, si no le queda lo puedo cambiar?</p>
-            <p class="live-out"><span class="ai-tag">IA</span>¡Hola Carolina! Sí, queda uno en M. Tienes 30 días para cambiarlo con la boleta y te lo envolvemos para regalo sin costo. ¿Te lo aparto?</p>
-            <span class="live-done">Respondido por la IA</span>
+      <div class="hero-escena">
+        <img class="i3d i3d-1" src="images/v2/iconos-3d/chats-256.webp" alt="" width="256" height="256" decoding="async" />
+        <img class="i3d i3d-2" src="images/v2/iconos-3d/agentes-ia-256.webp" alt="" width="256" height="256" decoding="async" />
+        <img class="i3d i3d-3" src="images/v2/iconos-3d/embudo-256.webp" alt="" width="256" height="256" decoding="async" />
+        <img class="i3d i3d-4" src="images/v2/iconos-3d/deals-256.webp" alt="" width="256" height="256" decoding="async" />
+        <div class="telefono" role="img" aria-label="Ejemplo: a las 23:12, con el box cerrado, Camila pregunta por una clase de prueba. closr le responde al instante con los horarios y el link para reservar.">
+          <div class="tel-pantalla" aria-hidden="true">
+            <span class="tel-isla"></span>
+            <div class="tel-top">
+              <span class="tel-avatar">B</span>
+              <span><strong>Box del barrio</strong><small>closr responde · en línea</small></span>
+            </div>
+            <div class="tel-hilo">
+              <span class="tel-dia">Hoy</span>
+              <p class="tel-msg tel-in m1">Hola!! tienen clase de prueba? a qué hora hay mañana? 🙏<time>23:12</time></p>
+              <p class="tel-msg tel-out m2"><b class="tel-ia">IA</b>¡Hola Camila! Sí, la primera clase es gratis 💪 Mañana hay a las 7:00, 9:00 y 19:00.<span class="tel-link">Reservar clase de prueba</span><time>23:12</time></p>
+              <p class="tel-msg tel-in m3">listo, reservé para las 19 🙌<time>23:14</time></p>
+              <p class="tel-msg tel-out m4"><b class="tel-ia">IA</b>¡Genial, Camila! Te esperamos mañana a las 19:00. Trae ropa cómoda y agua 💧<time>23:14</time></p>
+            </div>
           </div>
         </div>
-        <div class="live-foot">Conversaciones de ejemplo. Instagram se activa cuando Meta lo apruebe.</div>
-      </div>
+        <div class="hero-aviso aviso-1" aria-hidden="true"><img src="images/v2/iconos-3d/avisos-256.webp" alt="" width="40" height="40" /><span><strong>Respondió en 4 segundos</strong>A las 23:12, con el box cerrado</span></div>
+        <div class="hero-aviso aviso-2" aria-hidden="true"><img src="images/v2/iconos-3d/tareas-256.webp" alt="" width="40" height="40" /><span><strong>Tarea creada</strong>Confirmar asistencia de Camila, mañana 18:00</span></div>
+        <p class="escena-nota">Conversación de ejemplo.</p>
       </div>
     </div>
   </section>
