@@ -4505,3 +4505,107 @@ template { display: none; }
   .titulo-palabras .echo-accent.palabra,
   .entra { animation: none; }
 }
+
+/* ---------- Haz de luz en canales ----------
+   Idea de "Animated Beam" (21st.dev), hecha desde cero: una luz viaja de WhatsApp a closr y
+   de closr a la bandeja. Las posiciones de los nodos (en %) calzan con las coordenadas de cada
+   viewBox: si mueves un nodo, mueve también su línea. La luz arranca cuando la sección se ve
+   (script.js le pone is-visible) y con movimiento reducido no se muestra. */
+.haz { position: relative; max-width: 760px; aspect-ratio: 760 / 240; margin: 4px auto 52px; }
+.haz-lineas { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.haz-alto { display: none; }
+.haz-base { fill: none; stroke: var(--slate-200); stroke-width: 2; }
+.haz-pronto { stroke: var(--slate-400); stroke-dasharray: 3 7; opacity: .6; }
+.haz-luz {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 16 104;
+  stroke-dashoffset: 16;
+  animation: haz-viaja 2.6s linear infinite paused;
+}
+.haz-brillo { stroke-width: 10; opacity: .2; }
+/* La segunda luz sale de closr justo cuando llega la primera (100 de 120 del recorrido). */
+.haz-luz-2 { animation-delay: 2.17s; }
+.channels.is-visible .haz-luz { animation-play-state: running; }
+@keyframes haz-viaja { to { stroke-dashoffset: -104; } }
+
+.haz-nodo, .haz-centro { position: absolute; transform: translate(-50%, -50%); }
+.haz-nodo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px 9px 12px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: 0 8px 20px -12px rgba(15, 23, 42, .28);
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.haz-nodo > svg { flex-shrink: 0; }
+.haz-nodo em {
+  margin-left: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--slate-100);
+  color: var(--slate-600);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+}
+.haz-wa { left: 11.18%; top: 50%; border-color: rgba(37, 211, 102, .45); }
+.haz-wa > svg { color: #25D366; }
+.haz-ig { left: 11.18%; top: 16.67%; color: var(--slate-600); }
+.haz-ms { left: 11.18%; top: 83.33%; color: var(--slate-600); }
+.haz-ig > svg, .haz-ms > svg { color: var(--slate-400); }
+.haz-bandeja { left: 86.84%; top: 50%; }
+.haz-bandeja > svg { color: var(--indigo); }
+.haz-centro {
+  left: 52.63%;
+  top: 50%;
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  background: #0B1020;
+  box-shadow: 0 14px 30px -12px rgba(79, 70, 229, .55);
+}
+/* Un anillo se abre cada vez que la luz llega a closr. */
+.haz-centro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid #60A5FA;
+  opacity: 0;
+  animation: haz-late 2.6s var(--ease-entrada) 2.17s infinite paused;
+}
+.channels.is-visible .haz-centro::after { animation-play-state: running; }
+@keyframes haz-late {
+  0%   { opacity: .7; transform: scale(1); }
+  45%  { opacity: 0;  transform: scale(1.35); }
+  100% { opacity: 0;  transform: scale(1.35); }
+}
+
+@media (max-width: 639px) {
+  .haz { aspect-ratio: 320 / 380; max-width: 340px; margin-bottom: 40px; }
+  .haz-ancho { display: none; }
+  .haz-alto { display: block; }
+  .haz-nodo { flex-direction: column; gap: 4px; padding: 10px 10px 8px; border-radius: 16px; font-size: 12px; }
+  .haz-nodo > span { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .haz-nodo em { margin-left: 0; font-size: 10px; }
+  .haz-ig { left: 18.75%; top: 10.53%; }
+  .haz-wa { left: 50%; top: 10.53%; }
+  .haz-ms { left: 81.25%; top: 10.53%; }
+  .haz-centro { left: 50%; top: 50%; }
+  .haz-bandeja { left: 50%; top: 86.84%; flex-direction: row; padding: 9px 14px; border-radius: 999px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .haz-luz { display: none; }
+  .haz-centro::after { animation: none; }
+}
