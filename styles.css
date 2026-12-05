@@ -4923,3 +4923,7 @@ template { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .i3d, .aurora > span, .telefono, .tel-msg, .hero-aviso { animation: none; }
 }
+
+/* Casos: tarjeta de idea (un negocio que todavía no usa closr), a lo ancho y con borde punteado */
+.pilot-panel-2 .pilot-idea { grid-column: 1 / -1; border-style: dashed; background: #F8FAFF; box-shadow: none; }
+.pilot-idea .pilot-badge { background: #FEF3C7; color: #92400E; }

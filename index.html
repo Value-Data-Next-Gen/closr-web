@@ -281,11 +281,14 @@
 
       <!-- Ejemplos en el celular: script.js los alterna cada 12 s y los botones eligen uno (y
            detienen el cambio). Sin JS o con movimiento reducido se queda en el primero.
-           Los del Box son casos reales del agente de producción, con los nombres cambiados. -->
+           Los del Box son casos reales del agente de producción, con los nombres cambiados.
+           Perrulos es una idea: sus reglas de reserva (minutas del 6-nov y 3-dic-2026). Para quitarla,
+           revertir el commit "Perrulos". -->
       <div class="hero-escena" id="heroEscena" data-activa="0">
         <div class="escena-tabs" role="group" aria-label="Ejemplos de conversaciones">
           <button type="button" class="escena-tab" data-ir="0" aria-pressed="true">Box Santillana: planes</button>
           <button type="button" class="escena-tab" data-ir="1" aria-pressed="false">Box Santillana: cambio de clase</button>
+          <button type="button" class="escena-tab" data-ir="2" aria-pressed="false">Perrulos: idea</button>
         </div>
         <img class="i3d i3d-1" src="images/v2/iconos-3d/chats-256.webp" alt="" width="256" height="256" decoding="async" />
         <img class="i3d i3d-2" src="images/v2/iconos-3d/agentes-ia-256.webp" alt="" width="256" height="256" decoding="async" />
@@ -320,14 +323,30 @@
                 <p class="tel-msg tel-out m4"><b class="tel-ia">IA</b>Listo ✅ Quedaste en la clase de las 20:00. ¡Nos vemos en la noche!<time>17:33</time></p>
               </div>
             </div>
+            <div class="tel-escena" data-escena="2">
+              <div class="tel-top">
+                <span class="tel-avatar" aria-hidden="true">S</span>
+                <span><strong>Sofi</strong><small>WhatsApp de Perrulos · responde closr</small></span>
+              </div>
+              <div class="tel-hilo">
+                <span class="tel-dia" aria-hidden="true">Hoy</span>
+                <p class="tel-msg tel-in m1">hola! tengo hora para el Bruno el sábado a las 11, ¿se puede cambiar? 🐶<time>19:05</time></p>
+                <p class="tel-msg tel-out m2"><b class="tel-ia">IA</b>¡Hola Sofi! Como faltan más de 24 horas, puedes reagendar una vez, dentro de los 10 días siguientes, y tu abono se mantiene 🐾<time>19:05</time></p>
+                <p class="tel-msg tel-out m3"><b class="tel-ia">IA</b>Le paso tu mensaje al equipo para que te ofrezca el mejor bloque para Bruno.<time>19:05</time></p>
+                <p class="tel-msg tel-in m4">¡gracias! 🙌<time>19:06</time></p>
+              </div>
+            </div>
           </div>
         </div>
         <div class="hero-aviso aviso-1" data-escena="0" aria-hidden="true"><img src="images/v2/iconos-3d/ofertas-128.webp" alt="" width="40" height="40" /><span><strong>Recomendó un plan</strong>Según los días que puede venir</span></div>
         <div class="hero-aviso aviso-2" data-escena="0" aria-hidden="true"><img src="images/v2/iconos-3d/plantillas-128.webp" alt="" width="40" height="40" /><span><strong>Pasos para inscribirse</strong>Los mismos que usa el dueño del box</span></div>
         <div class="hero-aviso aviso-1" data-escena="1" aria-hidden="true"><img src="images/v2/iconos-3d/posponer-128.webp" alt="" width="40" height="40" /><span><strong>Clase cambiada</strong>De las 18:00 a las 20:00, en la agenda del box</span></div>
         <div class="hero-aviso aviso-2" data-escena="1" aria-hidden="true"><img src="images/v2/iconos-3d/avisos-128.webp" alt="" width="40" height="40" /><span><strong>Cupo liberado</strong>Otro socio puede tomar las 18:00</span></div>
+        <div class="hero-aviso aviso-1" data-escena="2" aria-hidden="true"><img src="images/v2/iconos-3d/asignar-128.webp" alt="" width="40" height="40" /><span><strong>Pasó a una persona</strong>En Perrulos, cada cambio de hora lo ve el equipo</span></div>
+        <div class="hero-aviso aviso-2" data-escena="2" aria-hidden="true"><img src="images/v2/iconos-3d/nota-interna-128.webp" alt="" width="40" height="40" /><span><strong>Nota para el equipo</strong>Bruno, sábado 11:00, quiere cambiar la hora</span></div>
         <p class="escena-nota" data-escena="0">Caso real de Box Santillana, con el nombre del socio cambiado.</p>
         <p class="escena-nota" data-escena="1">Caso real de Box Santillana, con el nombre del socio cambiado.</p>
+        <p class="escena-nota" data-escena="2">Idea para Perrulos, peluquería canina, con sus reglas de reserva. Todavía no usa closr.</p>
       </div>
     </div>
   </section>
@@ -812,6 +831,23 @@
             </p>
             <p class="pilot-stat"><strong>62</strong> contactos nuevos atendidos por WhatsApp en 30 días <span>(14 de octubre al 13 de noviembre de 2026)</span></p>
             <a class="case-link" href="/gimnasios">closr para gimnasios y boxes</a>
+          </div>
+        </article>
+
+        <!-- Idea, no cliente: Perrulos todavía no usa closr. Solo reglas que ve un cliente de Perrulos. -->
+        <article class="pilot-card pilot-idea">
+          <header class="pilot-head">
+            <span class="pilot-badge">Idea</span>
+            <h3>Perrulos</h3>
+            <p class="pilot-meta">Peluquería canina · lo que closr podría hacer</p>
+          </header>
+          <div class="pilot-body">
+            <p>
+              Las horas se reservan con abono y los cambios se conversan caso a caso por WhatsApp. closr
+              podría responder al tiro las reglas que ya tienen (cambiar la hora con más de 24 horas de
+              aviso, una vez y dentro de los 10 días siguientes), mandar los datos para el abono y pasarle
+              cada cambio al equipo con una nota lista para elegir el bloque.
+            </p>
           </div>
         </article>
       </div>
