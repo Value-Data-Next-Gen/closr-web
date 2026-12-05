@@ -4927,3 +4927,9 @@ template { display: none; }
 /* Casos: tarjeta de idea (un negocio que todavía no usa closr), a lo ancho y con borde punteado */
 .pilot-panel-2 .pilot-idea { grid-column: 1 / -1; border-style: dashed; background: #F8FAFF; box-shadow: none; }
 .pilot-idea .pilot-badge { background: #FEF3C7; color: #92400E; }
+
+/* Canales: Instagram disponible desde el 5-dic-2026. Su luz sale antes que la de WhatsApp. */
+.haz-luz-ig { animation-delay: -1.1s; }
+.haz-ig { color: var(--text); }
+.haz-ig > svg { color: #E1306C; }
+

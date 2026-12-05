@@ -26,7 +26,7 @@
   <!-- Primary Meta Tags -->
   <title>closr | Agente de IA que vende por WhatsApp · Pymes en Chile</title>
   <meta name="title" content="closr | Agente de IA que vende por WhatsApp · Pymes en Chile" />
-  <meta name="description" content="closr atiende a tus clientes por WhatsApp con IA las 24 horas: responde con tu catálogo, hace seguimiento y ordena tu embudo. Instagram y Messenger en camino. 14 días gratis." />
+  <meta name="description" content="closr atiende a tus clientes por WhatsApp con IA las 24 horas: responde con tu catálogo, hace seguimiento y ordena tu embudo. También Instagram, y Messenger en camino. 14 días gratis." />
   <meta name="author" content="ValueData" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="theme-color" content="#0B1020" />
@@ -142,7 +142,7 @@
       {
         "@type": "Question",
         "name": "¿Funciona con Instagram y Facebook Messenger?",
-        "acceptedAnswer": { "@type": "Answer", "text": "La integración ya está construida. Instagram Direct está en revisión por Meta y Messenger viene después; los activamos en tu cuenta apenas Meta los apruebe. WhatsApp ya está disponible con la API oficial de Meta." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Con Instagram, sí: los mensajes directos llegan a la misma bandeja que WhatsApp y los responde el mismo agente. Messenger viene después; lo activamos en tu cuenta apenas Meta lo apruebe." }
       },
       {
         "@type": "Question",
@@ -352,14 +352,15 @@
   </section>
 
   <!-- ============ STRIP: canales e integraciones ============ -->
-  <!-- ESTADO-CANAL: cuando Meta apruebe Instagram/Messenger, quitar el "pronto" de abajo
-       y actualizar las etiquetas de #canales, del plan Crece, del FAQ y de /instagram y /messenger. -->
+  <!-- ESTADO-CANAL: Instagram disponible desde el 5-dic-2026 (permisos aprobados por Meta, en uso
+       en Box Santillana). Cuando Meta apruebe Messenger, quitar su "pronto" y actualizar #canales,
+       la nota del plan Crece, el FAQ, /precios, /closr-vs-vambe, /messenger y llms.txt. -->
   <section class="strip" aria-label="Canales e integraciones">
     <div class="container strip-inner">
       <span class="strip-label">Se conecta con</span>
       <ul class="brand-row">
         <li><svg width="22" height="22" aria-hidden="true"><use href="images/icons-v1.svg#i-wa"/></svg><span>WhatsApp Business</span></li>
-        <li><svg width="22" height="22" aria-hidden="true"><use href="images/icons-v1.svg#i-ig"/></svg><span>Instagram <em class="soon">pronto</em></span></li>
+        <li><svg width="22" height="22" aria-hidden="true"><use href="images/icons-v1.svg#i-ig"/></svg><span>Instagram</span></li>
         <li><svg width="22" height="22" aria-hidden="true"><use href="images/icons-v1.svg#i-ms"/></svg><span>Messenger <em class="soon">pronto</em></span></li>
         <li><svg width="22" height="22" aria-hidden="true"><use href="images/icons-v1.svg#i-woo"/></svg><span>WooCommerce</span></li>
       </ul>
@@ -578,8 +579,8 @@
   </section>
 
   <!-- ============ CANALES ============ -->
-  <!-- ESTADO-CANAL: estado real al 13-nov-2026. App Review de Meta enviada el 30-oct,
-       "Revisión en curso" (3 permisos de Instagram + 2 de WhatsApp). Messenger no se envió. -->
+  <!-- ESTADO-CANAL: al 5-dic-2026, WhatsApp e Instagram disponibles (la revisión de Meta del 30-oct
+       aprobó los 3 permisos de Instagram). Messenger no se ha enviado a revisión. -->
   <section id="canales" class="channels reveal">
     <div class="container">
       <div class="section-head">
@@ -589,17 +590,19 @@
 
       <!-- Haz de luz (idea de "Animated Beam" de 21st.dev, hecho desde cero en SVG y CSS):
            lo que llega por WhatsApp pasa por closr y termina en una sola bandeja.
-           Instagram y Messenger van punteados y sin luz porque todavía no están activos
-           (ver ESTADO-CANAL arriba): cuando Meta los apruebe, se les suma la clase haz-luz.
+           Messenger va punteado y sin luz porque todavía no está activo (ver ESTADO-CANAL
+           arriba): cuando Meta lo apruebe, se le quita haz-pronto y se le suman sus haz-luz.
            Hay dos dibujos: horizontal desde 640 px y vertical en celular. -->
-      <div class="haz" role="img" aria-label="Los mensajes de WhatsApp pasan por closr y llegan a una sola bandeja. Instagram y Messenger, pronto.">
+      <div class="haz" role="img" aria-label="Los mensajes de WhatsApp e Instagram pasan por closr y llegan a una sola bandeja. Messenger, pronto.">
         <svg class="haz-lineas haz-ancho" viewBox="0 0 760 240" aria-hidden="true" focusable="false">
           <defs>
             <linearGradient id="haz-grad-h" gradientUnits="userSpaceOnUse" x1="85" y1="0" x2="660" y2="0">
               <stop offset="0" stop-color="#818CF8"/><stop offset=".55" stop-color="#60A5FA"/><stop offset="1" stop-color="#34D399"/>
             </linearGradient>
           </defs>
-          <path class="haz-base haz-pronto" d="M85 40 C 250 40, 250 120, 400 120"/>
+          <path class="haz-base" d="M85 40 C 250 40, 250 120, 400 120"/>
+          <path class="haz-luz haz-luz-ig haz-brillo" pathLength="100" stroke="url(#haz-grad-h)" d="M85 40 C 250 40, 250 120, 400 120"/>
+          <path class="haz-luz haz-luz-ig" pathLength="100" stroke="url(#haz-grad-h)" d="M85 40 C 250 40, 250 120, 400 120"/>
           <path class="haz-base haz-pronto" d="M85 200 C 250 200, 250 120, 400 120"/>
           <path class="haz-base" d="M85 120 L 400 120"/>
           <path class="haz-base" d="M400 120 L 660 120"/>
@@ -614,7 +617,9 @@
               <stop offset="0" stop-color="#818CF8"/><stop offset=".55" stop-color="#60A5FA"/><stop offset="1" stop-color="#34D399"/>
             </linearGradient>
           </defs>
-          <path class="haz-base haz-pronto" d="M60 40 C 60 130, 160 110, 160 190"/>
+          <path class="haz-base" d="M60 40 C 60 130, 160 110, 160 190"/>
+          <path class="haz-luz haz-luz-ig haz-brillo" pathLength="100" stroke="url(#haz-grad-v)" d="M60 40 C 60 130, 160 110, 160 190"/>
+          <path class="haz-luz haz-luz-ig" pathLength="100" stroke="url(#haz-grad-v)" d="M60 40 C 60 130, 160 110, 160 190"/>
           <path class="haz-base haz-pronto" d="M260 40 C 260 130, 160 110, 160 190"/>
           <path class="haz-base" d="M160 40 L 160 190"/>
           <path class="haz-base" d="M160 190 L 160 330"/>
@@ -623,7 +628,7 @@
           <path class="haz-luz haz-luz-2 haz-brillo" pathLength="100" stroke="url(#haz-grad-v)" d="M160 190 L 160 330"/>
           <path class="haz-luz haz-luz-2" pathLength="100" stroke="url(#haz-grad-v)" d="M160 190 L 160 330"/>
         </svg>
-        <span class="haz-nodo haz-ig" aria-hidden="true"><svg width="20" height="20"><use href="images/icons-v1.svg#i-ig"/></svg><span>Instagram <em>pronto</em></span></span>
+        <span class="haz-nodo haz-ig" aria-hidden="true"><svg width="20" height="20"><use href="images/icons-v1.svg#i-ig"/></svg><span>Instagram</span></span>
         <span class="haz-nodo haz-wa" aria-hidden="true"><svg width="20" height="20"><use href="images/icons-v1.svg#i-wa"/></svg><span>WhatsApp</span></span>
         <span class="haz-nodo haz-ms" aria-hidden="true"><svg width="20" height="20"><use href="images/icons-v1.svg#i-ms"/></svg><span>Messenger <em>pronto</em></span></span>
         <span class="haz-centro" aria-hidden="true">
@@ -649,10 +654,10 @@
         </a>
 
         <a class="channel-card channel-ig" href="/instagram">
-          <span class="status status-review">En aprobación de Meta</span>
+          <span class="status status-live">Disponible</span>
           <h3><svg width="24" height="24" aria-hidden="true"><use href="images/icons-v1.svg#i-ig"/></svg> Instagram Direct</h3>
-          <p>Mensajes directos, comentarios e historial de conversaciones en la misma bandeja. Ya está construido; se activa cuando Meta lo apruebe.</p>
-          <span class="channel-link">Únete a la lista de espera <svg width="16" height="16" aria-hidden="true"><use href="images/icons-v1.svg#t-arrow-right"/></svg></span>
+          <p>Mensajes directos, comentarios e historial de conversaciones en la misma bandeja, con el mismo agente que atiende tu WhatsApp.</p>
+          <span class="channel-link">Cómo funciona con Instagram <svg width="16" height="16" aria-hidden="true"><use href="images/icons-v1.svg#t-arrow-right"/></svg></span>
         </a>
 
         <a class="channel-card channel-ms" href="/messenger">
@@ -921,7 +926,7 @@
         Tus respuestas a quien te escribe son gratis hasta 1.000 al mes por número; desde la 1.001,
         Meta también las cobra. Ese tramo gratis es de Meta y no es el cupo de conversaciones de tu plan.
         <a href="/precios">Tarifas de Meta y qué incluye cada plan</a>.<br />
-        *Instagram y Messenger se activan cuando Meta apruebe la integración (en revisión).
+        *Messenger se activa cuando Meta apruebe la integración.
       </p>
     </div>
   </section>
@@ -940,7 +945,7 @@
         </details>
         <details class="faq-item">
           <summary>¿Funciona con Instagram y Facebook Messenger?</summary>
-          <p>La integración ya está construida. Instagram Direct está en revisión por Meta y Messenger viene después; los activamos en tu cuenta apenas Meta los apruebe. WhatsApp ya está disponible con la API oficial de Meta.</p>
+          <p>Con Instagram, sí: los mensajes directos llegan a la misma bandeja que WhatsApp y los responde el mismo agente. Messenger viene después; lo activamos en tu cuenta apenas Meta lo apruebe.</p>
         </details>
         <details class="faq-item">
           <summary>¿Cuánto demora la implementación?</summary>

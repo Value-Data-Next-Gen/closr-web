@@ -11,7 +11,7 @@ Redes: Instagram https://www.instagram.com/closr.cl/ · LinkedIn https://www.lin
 ## Estado de los canales
 
 - WhatsApp: disponible, sobre la API oficial de WhatsApp Business de Meta. closr ayuda a conectar el número y a verificar el negocio.
-- Instagram Direct: la integración está construida y está en revisión de Meta. No está disponible todavía.
+- Instagram Direct: disponible. Los mensajes directos llegan a la misma bandeja que WhatsApp y los responde el mismo agente.
 - Facebook Messenger: próximamente, después de Instagram.
 
 ## Qué hace el agente
@@ -47,7 +47,7 @@ Redes: Instagram https://www.instagram.com/closr.cl/ · LinkedIn https://www.lin
 
 - [Inicio](https://closr.cl/): qué es closr, cómo funciona, casos y preguntas frecuentes.
 - [WhatsApp](https://closr.cl/whatsapp): agente de IA para WhatsApp Business.
-- [Instagram](https://closr.cl/instagram): estado de la integración y lista de espera.
+- [Instagram](https://closr.cl/instagram): cómo funciona closr con los mensajes directos de Instagram.
 - [Messenger](https://closr.cl/messenger): estado de la integración y lista de espera.
 - [Precios](https://closr.cl/precios): planes en UF y qué cobra Meta aparte.
 - [Gimnasios y boxes](https://closr.cl/gimnasios): uso en gimnasios, con el caso Box Santillana.
