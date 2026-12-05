@@ -36,7 +36,7 @@ Redes: Instagram https://www.instagram.com/closr.cl/ · LinkedIn https://www.lin
 - Crece: 3 UF al mes. Hasta 1.000 conversaciones al mes, agentes con base de conocimiento, tareas de seguimiento, plantillas de Meta.
 - Equipo: 6 UF al mes. Todo lo anterior, hasta 3.000 conversaciones al mes, multiusuario y roles, integraciones a medida, soporte prioritario.
 - Prueba gratis de 14 días, sin tarjeta.
-- Aparte del plan, Meta cobra por cada mensaje de WhatsApp entregado: marketing y utilidad. Las respuestas a quien escribe (servicio) son gratis hasta 1.000 al mes por número; desde la 1.001 también se cobran. Tarifas de Chile en https://closr.cl/precios.
+- Aparte del plan, Meta cobra por cada mensaje de WhatsApp entregado: marketing y utilidad. Las respuestas a quien escribe (servicio) son gratis hasta 1.000 al mes por número; desde la 1.001 también se cobran. Ese tramo gratis es de Meta y no es el cupo de conversaciones del plan. Tarifas de Chile en https://closr.cl/precios.
 
 ## Clientes con nombre público
 
