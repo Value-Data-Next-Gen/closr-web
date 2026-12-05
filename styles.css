@@ -4520,15 +4520,15 @@ template { display: none; }
   fill: none;
   stroke-width: 3;
   stroke-linecap: round;
-  stroke-dasharray: 16 104;
-  stroke-dashoffset: 16;
+  stroke-dasharray: 22 100;
+  stroke-dashoffset: 22;
   animation: haz-viaja 2.6s linear infinite paused;
 }
 .haz-brillo { stroke-width: 10; opacity: .2; }
-/* La segunda luz sale de closr justo cuando llega la primera (100 de 120 del recorrido). */
-.haz-luz-2 { animation-delay: 2.17s; }
+/* La segunda luz sale de closr justo cuando llega la primera (100 de 122 del recorrido). */
+.haz-luz-2 { animation-delay: 2.13s; }
 .channels.is-visible .haz-luz { animation-play-state: running; }
-@keyframes haz-viaja { to { stroke-dashoffset: -104; } }
+@keyframes haz-viaja { to { stroke-dashoffset: -100; } }
 
 .haz-nodo, .haz-centro { position: absolute; transform: translate(-50%, -50%); }
 .haz-nodo {
@@ -4582,7 +4582,7 @@ template { display: none; }
   border-radius: inherit;
   border: 2px solid #60A5FA;
   opacity: 0;
-  animation: haz-late 2.6s var(--ease-entrada) 2.17s infinite paused;
+  animation: haz-late 2.6s var(--ease-entrada) 2.13s infinite paused;
 }
 .channels.is-visible .haz-centro::after { animation-play-state: running; }
 @keyframes haz-late {
@@ -4628,8 +4628,8 @@ template { display: none; }
   padding: 2px;
   border-radius: inherit;
   background: conic-gradient(from var(--borde-giro),
-    transparent 0deg 250deg,
-    #818CF8 300deg,
+    transparent 0deg 220deg,
+    #818CF8 290deg,
     #60A5FA 330deg,
     #34D399 356deg,
     transparent 360deg);
