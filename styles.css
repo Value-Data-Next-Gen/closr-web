@@ -4609,3 +4609,40 @@ template { display: none; }
   .haz-luz { display: none; }
   .haz-centro::after { animation: none; }
 }
+
+/* ---------- Borde con luz en el plan "Más elegido" ----------
+   Idea de "Border Beam" (21st.dev), hecha desde cero: una luz con el degradado de la marca
+   recorre el borde de la tarjeta destacada (Crece). Gira con un ángulo registrado con
+   @property; un navegador sin @property muestra el arco quieto. Corre cuando la sección se
+   ve y no aparece con movimiento reducido. ::after ya lo usa el brillo de shimmer-card. */
+@property --borde-giro {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+.price-card.featured::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  padding: 2px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--borde-giro),
+    transparent 0deg 250deg,
+    #818CF8 300deg,
+    #60A5FA 330deg,
+    #34D399 356deg,
+    transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: borde-gira 5s linear infinite paused;
+}
+.pricing.is-visible .price-card.featured::before,
+.page-price-grid .price-card.featured::before { animation-play-state: running; }
+@keyframes borde-gira { to { --borde-giro: 360deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .price-card.featured::before { display: none; }
+}
