@@ -5056,3 +5056,44 @@ template { display: none; }
   .caso-btn small { display: none; }
 }
 
+/* =====================================================================
+   Íconos 3D de la app bajo el hero (5-dic-2026): reemplazan los íconos de línea en "Todo lo que
+   necesitas" y "Cuatro razones", y suman uno por dolor, por título de dos columnas y por paso.
+   Las viñetas de las listas son el check 3D de la app.
+   ===================================================================== */
+.feat { grid-template-columns: 56px 1fr; column-gap: 18px; }
+.feat-i3d { display: block; width: 56px; height: 56px; }
+.diff-card h3 { gap: 14px; }
+.diff-i3d { display: block; width: 52px; height: 52px; }
+.pain-i3d { display: block; width: 60px; height: 60px; margin: 0 auto 10px; filter: drop-shadow(0 10px 14px rgba(15, 23, 42, .14)); }
+.h3-i3d { display: flex; align-items: center; gap: 12px; }
+.h3-icono { flex-shrink: 0; width: 44px; height: 44px; }
+.steps li { position: relative; }
+.paso-i3d { position: absolute; top: 16px; right: 16px; width: 48px; height: 48px; }
+.steps li::before {
+  background: linear-gradient(145deg, #818CF8, #4F46E5 60%, #3730A3);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .35), 0 8px 16px -6px rgba(79, 70, 229, .6);
+  color: #FFFFFF;
+}
+.plain-list li { padding-left: 30px; }
+.plain-list li::before {
+  left: 0;
+  top: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 0;
+  background: url("/images/v2/iconos-3d/cerrar-128.webp") center / contain no-repeat;
+}
+.plain-list.muted li::before {
+  top: 9px;
+  left: 5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #CBD5E1;
+}
+/* El ícono del encabezado también en celular, más chico y arriba a la derecha. */
+@media (max-width: 760px) {
+  .page-hero-i3d { display: block; top: 72px; right: 14px; width: 60px; }
+}
+
